@@ -63,6 +63,7 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PROBE: ${{ inputs.probe || 'no' }}
         run: |
           git config user.name "autoclips-bot"
