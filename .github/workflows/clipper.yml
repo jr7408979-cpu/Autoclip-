@@ -38,6 +38,12 @@ jobs:
           deno-version: v2.x
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -r requirements.txt "yt-dlp[default]" chat-downloader
+      - name: Recuperar perfil de Chrome
+        uses: actions/cache/restore@v4
+        with:
+          path: chrome-profile.enc
+          key: chrome-${{ github.run_id }}
+          restore-keys: chrome-
       - name: Iniciar sesion en YouTube (cuenta secundaria)
         env:
           YT_EMAIL: ${{ secrets.YT_EMAIL }}
@@ -45,11 +51,17 @@ jobs:
           TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "autoclips-bot"
-          git config user.email "autoclips-bot@users.noreply.github.com"
-          if [ -f state/yt_cookies.enc ] && openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:TOKEN_KEY -in state/yt_cookies.enc -out cookies.txt; then echo "Sesion guardada cargada"; exit 0; fi
+          if [ -f chrome-profile.enc ]; then openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:TOKEN_KEY -in chrome-profile.enc | tar xz && echo "Perfil restaurado"; fi
           pip install -q patchright && python -m patchright install --with-deps chrome > /dev/null
-          xvfb-run -a python yt_login.py || echo "Sin sesion de YouTube; se intenta sin cookies"
+          xvfb-run -a python yt_login.py || echo "Sin sesion de YouTube"
+          rm -rf chrome-profile/*/Cache chrome-profile/*/"Code Cache" chrome-profile/*/GPUCache chrome-profile/*/"Service Worker"/CacheStorage 2>/dev/null || true
+          tar cz chrome-profile | openssl enc -aes-256-cbc -pbkdf2 -md sha256 -salt -pass env:TOKEN_KEY -out chrome-profile.enc
+          ls -la chrome-profile.enc
+      - name: Guardar perfil de Chrome
+        uses: actions/cache/save@v4
+        with:
+          path: chrome-profile.enc
+          key: chrome-${{ github.run_id }}
       - name: Preparar Release de clips
         env:
           GH_TOKEN: ${{ github.token }}
