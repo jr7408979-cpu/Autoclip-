@@ -1,8 +1,6 @@
 name: Clipeadora en vivo
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       live_url:
