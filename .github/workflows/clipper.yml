@@ -40,8 +40,8 @@ jobs:
           YT_EMAIL: ${{ secrets.YT_EMAIL }}
           YT_PASSWORD: ${{ secrets.YT_PASSWORD }}
         run: |
-          pip install -q playwright && python -m playwright install --with-deps chromium > /dev/null
-          python yt_login.py || echo "Sin sesion de YouTube; se intenta sin cookies"
+          pip install -q patchright && python -m patchright install --with-deps chrome > /dev/null
+          xvfb-run -a python yt_login.py || echo "Sin sesion de YouTube; se intenta sin cookies"
       - name: Clipear el live
         env:
           LIVE_URL: ${{ inputs.live_url || 'https://www.youtube.com/@Alofokeradioshow/live' }}

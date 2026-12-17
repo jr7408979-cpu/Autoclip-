@@ -1,18 +1,17 @@
 """Inicia sesion en YouTube con la cuenta secundaria (YT_EMAIL / YT_PASSWORD)
 y guarda cookies.txt (formato Netscape) para yt-dlp. No imprime datos sensibles."""
 import os, sys, time
-from playwright.sync_api import sync_playwright
+from patchright.sync_api import sync_playwright
 
 email, pw = os.environ.get("YT_EMAIL"), os.environ.get("YT_PASSWORD")
 if not email or not pw:
     sys.exit("Faltan YT_EMAIL / YT_PASSWORD")
 
 with sync_playwright() as p:
-    b = p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled"])
-    ctx = b.new_context(locale="es-ES", viewport={"width": 1280, "height": 800},
-                        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                                   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
-    pg = ctx.new_page()
+    ctx = p.chromium.launch_persistent_context("chrome-profile", channel="chrome", headless=False,
+                                               no_viewport=True, locale="es-ES")
+    b = ctx
+    pg = ctx.pages[0] if ctx.pages else ctx.new_page()
     pg.goto("https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F")
     try:
         pg.locator("#identifierId").wait_for(state="visible", timeout=30000)
