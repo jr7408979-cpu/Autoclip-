@@ -77,7 +77,8 @@ def access_token():
 def drive():
     from google.oauth2 import service_account
     from googleapiclient.discovery import build
-    info = json.loads(os.environ["GDRIVE_SA_JSON"])
+    raw = os.environ["GDRIVE_SA_JSON"].strip()
+    info, _ = json.JSONDecoder().raw_decode(raw[raw.find("{"):])  # tolera texto extra pegado
     creds = service_account.Credentials.from_service_account_info(
         info, scopes=["https://www.googleapis.com/auth/drive.readonly"])
     return build("drive", "v3", credentials=creds, cache_discovery=False)
