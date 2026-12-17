@@ -1,0 +1,46 @@
+name: Revisar clip
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: autoclips
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'publicar ') || startsWith(github.event.issue.title, 'descartar '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Publicar o descartar
+        id: run
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+        run: python review.py "$TITLE" 2>&1 | tee out.txt
+      - name: Guardar y cerrar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "autoclips-bot"
+          git config user.email "autoclips-bot@users.noreply.github.com"
+          git add clips/ state/
+          git diff --cached --quiet || (git commit -m "Revision de clip" && (git push || (git pull --rebase && git push)))
+          gh issue close "$NUM" --comment "$(tail -n 3 out.txt 2>/dev/null || echo listo)"

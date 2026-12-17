@@ -1,5 +1,6 @@
 """Clipeadora en vivo: mira el chat del live y, cuando explota, corta los ultimos
-1-3 minutos, los pone verticales (sin subtitulos) y los publica en TikTok.
+1-3 minutos, los pone verticales (sin subtitulos) y los guarda para que tu
+elijas en la pagina cuales se publican en TikTok.
 
 No graba el live: solo guarda en memoria temporal los ultimos ~4 minutos
 y los va borrando/sobrescribiendo sin parar.
@@ -12,8 +13,8 @@ import collections, glob, math, os, re, subprocess, sys, threading, time
 LIVE_URL = os.environ.get("LIVE_URL", "https://www.youtube.com/@Alofokeradioshow/live")
 CLIP_SECONDS = max(60, min(180, int(os.environ.get("CLIP_SECONDS", "90"))))
 AFTER_SECONDS = int(os.environ.get("AFTER_SECONDS", "20"))      # espera tras el pico para que el momento termine
-COOLDOWN = int(os.environ.get("COOLDOWN_MIN", "6")) * 60
-MAX_CLIPS = int(os.environ.get("MAX_CLIPS", "10"))                # TikTok: ~15 posts/dia por cuenta
+COOLDOWN = int(os.environ.get("COOLDOWN_MIN", "4")) * 60
+MAX_CLIPS = int(os.environ.get("MAX_CLIPS", "40"))                # clips por sesion (se revisan antes de publicar)
 SPIKE_X = float(os.environ.get("SPIKE_X", "2.5"))
 MIN_MSGS = int(os.environ.get("MIN_MSGS", "25"))
 WINDOW = 15
@@ -41,7 +42,7 @@ def resolve():
     elif os.path.exists("cookies.txt"):
         base += ["--cookies", "cookies.txt"]
     err = ""
-    for client in ("default", "tv", "web_safari", "mweb", "android_vr", "web_embedded"):
+    for client in ("web_embedded", "default", "tv", "web_safari", "mweb", "android_vr"):
         out = subprocess.run(base + ["--extractor-args", f"youtube:player_client={client}", LIVE_URL],
                              capture_output=True, text=True, timeout=120)
         lines = [l for l in out.stdout.splitlines() if l.strip()]
@@ -101,23 +102,34 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True)
 
 
-def post(path, n):
-    import autoclips
-    git("pull", "--rebase", "-q")
-    token = autoclips.access_token()
-    with open(path, "rb") as f:
-        pid, status = autoclips.publish(token, f.read(), TITLE)
-    posted = autoclips.load_posted()
-    posted[f"live-{int(time.time())}"] = {"name": f"clip en vivo #{n}", "publish_id": pid, "status": status,
-                                         "at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}
-    autoclips.save_posted(posted)
-    git("add", "state/")
-    git("commit", "-q", "-m", f"Clip en vivo #{n}")
-    for _ in range(3):
+def save_for_review(path, n, cur, base):
+    """Sube el clip a la Release 'clips' y lo anota en clips/index.json como pendiente."""
+    import json
+    cid = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
+    video, thumb = f"clip_{cid}.mp4", f"clip_{cid}.jpg"
+    os.replace(path, video)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "20", "-i", video,
+                    "-frames:v", "1", "-vf", "scale=360:-2", thumb], check=True)
+    subprocess.run(["gh", "release", "upload", "clips", video, thumb, "--clobber"], check=True)
+    base_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/clips/"
+    for attempt in range(3):
+        git("pull", "--rebase", "-q")
+        idx_path = "clips/index.json"
+        idx = json.load(open(idx_path)) if os.path.exists(idx_path) else []
+        idx.insert(0, {"id": cid, "video": base_url + video, "thumb": base_url + thumb,
+                       "at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "seconds": CLIP_SECONDS,
+                       "chat": int(cur), "normal": round(base, 1), "status": "pendiente", "title": TITLE})
+        os.makedirs("clips", exist_ok=True)
+        json.dump(idx, open(idx_path, "w"), indent=1, ensure_ascii=False)
+        git("add", idx_path)
+        git("commit", "-q", "-m", f"Nuevo clip {cid}")
         if git("push", "-q").returncode == 0:
             break
-        git("pull", "--rebase", "-q")
-    return status
+        git("reset", "-q", "--hard", "origin/main")
+    for f in (video, thumb):
+        if os.path.exists(f):
+            os.remove(f)
+    return cid
 
 
 def main():
@@ -152,7 +164,7 @@ def main():
             path = f"clip_{clips}.mp4"
             try:
                 make_clip(path)
-                log("Publicado:", post(path, clips))
+                log("Clip guardado para revisar:", save_for_review(path, clips, cur, base))
             except Exception as e:
                 log("Error con el clip:", e)
             finally:
@@ -165,6 +177,6 @@ def main():
 
 if __name__ == "__main__":
     if "--probe" in sys.argv:
-        print(resolve())
+        print("Live abierto:", resolve()[0])
     else:
         main()

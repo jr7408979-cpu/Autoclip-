@@ -48,8 +48,13 @@ jobs:
           if [ -f state/yt_cookies.enc ] && openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:TOKEN_KEY -in state/yt_cookies.enc -out cookies.txt; then echo "Sesion guardada cargada"; exit 0; fi
           pip install -q patchright && python -m patchright install --with-deps chrome > /dev/null
           xvfb-run -a python yt_login.py || echo "Sin sesion de YouTube; se intenta sin cookies"
+      - name: Preparar Release de clips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view clips > /dev/null 2>&1 || gh release create clips --title "Clips para revisar" --notes "Clips de la clipeadora. Se publican desde la pagina de control."
       - name: Clipear el live
         env:
+          GH_TOKEN: ${{ github.token }}
           LIVE_URL: ${{ inputs.live_url || 'https://www.youtube.com/@Alofokeradioshow/live' }}
           CLIP_SECONDS: ${{ inputs.clip_seconds || '90' }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
