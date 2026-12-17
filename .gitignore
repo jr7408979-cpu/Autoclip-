@@ -5,3 +5,7 @@ service-account*.json
 *.key
 .env
 autoclips-*.json
+cookies.txt
+buffer/
+clip_*.mp4
+list.txt

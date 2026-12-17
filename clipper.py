@@ -38,6 +38,8 @@ def resolve():
         with open("cookies.txt", "w") as f:
             f.write(os.environ["YT_COOKIES"])
         base += ["--cookies", "cookies.txt"]
+    elif os.path.exists("cookies.txt"):
+        base += ["--cookies", "cookies.txt"]
     err = ""
     for client in ("default", "tv", "web_safari", "mweb", "android_vr", "web_embedded"):
         out = subprocess.run(base + ["--extractor-args", f"youtube:player_client={client}", LIVE_URL],
