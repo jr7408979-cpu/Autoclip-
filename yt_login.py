@@ -32,7 +32,13 @@ with sync_playwright() as p:
     pg.keyboard.press("Enter")
     time.sleep(6)
     if "challenge" in pg.url:
-        print("APROBAR EN EL TELEFONO:", pg.inner_text("body")[:300].replace(email, "<correo>").replace("\n", " | "), flush=True)
+        body = pg.inner_text("body")
+        print("APROBAR EN EL TELEFONO:", body[:300].replace(email, "<correo>").replace("\n", " | "), flush=True)
+        import re, subprocess
+        nums = [l.strip() for l in body.splitlines() if re.fullmatch(r"\d{1,3}", l.strip())]
+        desc = ("Numero: " + nums[0]) if nums else ("Aprobar: " + body.replace(email, "").replace("\n", " ")[:120])
+        subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/statuses/{os.environ['GITHUB_SHA']}",
+                        "-f", "state=pending", "-f", "context=yt-login", "-f", f"description={desc[:139]}"])
     try:
         pg.wait_for_url("**youtube.com/**", timeout=300000)
     except Exception:

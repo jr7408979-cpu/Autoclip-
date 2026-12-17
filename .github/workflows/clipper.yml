@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  statuses: write
 
 concurrency:
   group: clipper
@@ -40,6 +41,7 @@ jobs:
           YT_EMAIL: ${{ secrets.YT_EMAIL }}
           YT_PASSWORD: ${{ secrets.YT_PASSWORD }}
           TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "autoclips-bot"
           git config user.email "autoclips-bot@users.noreply.github.com"
