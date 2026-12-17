@@ -15,21 +15,21 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     pg.goto("https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F")
     try:
-        pg.wait_for_selector("input[type=email]:visible", timeout=30000)
+        pg.locator("#identifierId").wait_for(state="visible", timeout=30000)
     except Exception:
         print("Google no mostro el correo. Pagina:", pg.title(), pg.url.split("?")[0])
         print(pg.inner_text("body")[:500])
         sys.exit(1)
-    pg.fill("input[type=email]:visible", email)
+    pg.locator("#identifierId").click(); pg.locator("#identifierId").type(email, delay=60)
     pg.keyboard.press("Enter")
     try:
-        pg.wait_for_selector("input[type=password]:visible", timeout=20000)
+        pg.locator("input[name=Passwd]").wait_for(state="visible", timeout=25000)
     except Exception:
         print("Google no mostro la contrasena. Pagina:", pg.title(), pg.url.split("?")[0])
         print(pg.inner_text("body")[:400].replace(email, "<correo>"))
         sys.exit(1)
     time.sleep(1)
-    pg.fill("input[type=password]:visible", pw)
+    pg.locator("input[name=Passwd]").click(); pg.locator("input[name=Passwd]").type(pw, delay=60)
     pg.keyboard.press("Enter")
     try:
         pg.wait_for_url("**youtube.com/**", timeout=45000)
