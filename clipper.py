@@ -33,12 +33,22 @@ def log(*a):
 
 
 def resolve():
-    out = subprocess.run(["yt-dlp", "--no-warnings", "-f", "best[height<=720]/best", "--print", "id", "-g", LIVE_URL],
-                         capture_output=True, text=True, timeout=120)
-    lines = [l for l in out.stdout.splitlines() if l.strip()]
-    if out.returncode != 0 or len(lines) < 2:
-        raise RuntimeError(f"yt-dlp no pudo abrir el live: {out.stderr.strip()[-300:]}")
-    return lines[0], lines[-1]
+    base = ["yt-dlp", "--no-warnings", "-f", "best[height<=720]/best", "--print", "id", "-g"]
+    if os.environ.get("YT_COOKIES"):
+        with open("cookies.txt", "w") as f:
+            f.write(os.environ["YT_COOKIES"])
+        base += ["--cookies", "cookies.txt"]
+    err = ""
+    for client in ("default", "tv", "web_safari", "mweb", "android_vr", "web_embedded"):
+        out = subprocess.run(base + ["--extractor-args", f"youtube:player_client={client}", LIVE_URL],
+                             capture_output=True, text=True, timeout=120)
+        lines = [l for l in out.stdout.splitlines() if l.strip()]
+        if out.returncode == 0 and len(lines) >= 2:
+            log(f"Abierto con cliente {client}")
+            return lines[0], lines[-1]
+        err = out.stderr.strip()[-200:]
+        log(f"Cliente {client} bloqueado")
+    raise RuntimeError(f"yt-dlp no pudo abrir el live: {err}")
 
 
 def chat_thread(video_id):
@@ -152,4 +162,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--probe" in sys.argv:
+        print(resolve())
+    else:
+        main()

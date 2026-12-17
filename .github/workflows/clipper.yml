@@ -9,6 +9,9 @@ on:
       clip_seconds:
         description: "Duracion del clip (60-180 seg)"
         default: "90"
+      probe:
+        description: "Solo probar acceso al live"
+        default: "no"
 
 permissions:
   contents: write
@@ -39,7 +42,9 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          PROBE: ${{ inputs.probe || 'no' }}
         run: |
           git config user.name "autoclips-bot"
           git config user.email "autoclips-bot@users.noreply.github.com"
-          python clipper.py
+          if [ "$PROBE" = "si" ]; then python clipper.py --probe; else python clipper.py; fi
