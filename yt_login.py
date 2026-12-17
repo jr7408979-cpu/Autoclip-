@@ -30,8 +30,11 @@ with sync_playwright() as p:
     time.sleep(1)
     pg.locator("input[name=Passwd]").click(); pg.locator("input[name=Passwd]").type(pw, delay=60)
     pg.keyboard.press("Enter")
+    time.sleep(6)
+    if "challenge" in pg.url:
+        print("APROBAR EN EL TELEFONO:", pg.inner_text("body")[:300].replace(email, "<correo>").replace("\n", " | "), flush=True)
     try:
-        pg.wait_for_url("**youtube.com/**", timeout=45000)
+        pg.wait_for_url("**youtube.com/**", timeout=300000)
     except Exception:
         print("Login no termino. Pagina:", pg.title(), pg.url.split("?")[0])
         print(pg.inner_text("body")[:400].replace(email, "<correo>"))
@@ -47,4 +50,9 @@ with sync_playwright() as p:
     with open("cookies.txt", "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"Sesion de YouTube lista ({len(lines) - 1} cookies).")
+    import subprocess
+    os.makedirs("state", exist_ok=True)
+    subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-md", "sha256", "-salt", "-pass", "env:TOKEN_KEY",
+                    "-in", "cookies.txt", "-out", "state/yt_cookies.enc"], check=True)
+    subprocess.run("git add state/yt_cookies.enc && git commit -qm 'Sesion de YouTube' && git push -q", shell=True)
     b.close()

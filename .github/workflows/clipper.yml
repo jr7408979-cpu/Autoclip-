@@ -39,7 +39,11 @@ jobs:
         env:
           YT_EMAIL: ${{ secrets.YT_EMAIL }}
           YT_PASSWORD: ${{ secrets.YT_PASSWORD }}
+          TOKEN_KEY: ${{ secrets.TOKEN_KEY }}
         run: |
+          git config user.name "autoclips-bot"
+          git config user.email "autoclips-bot@users.noreply.github.com"
+          if [ -f state/yt_cookies.enc ] && openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -pass env:TOKEN_KEY -in state/yt_cookies.enc -out cookies.txt; then echo "Sesion guardada cargada"; exit 0; fi
           pip install -q patchright && python -m patchright install --with-deps chrome > /dev/null
           xvfb-run -a python yt_login.py || echo "Sin sesion de YouTube; se intenta sin cookies"
       - name: Clipear el live
