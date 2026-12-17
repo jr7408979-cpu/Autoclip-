@@ -14,7 +14,13 @@ with sync_playwright() as p:
                                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
     pg = ctx.new_page()
     pg.goto("https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F")
-    pg.fill("input[type=email]", email)
+    try:
+        pg.wait_for_selector("input[type=email]:visible", timeout=30000)
+    except Exception:
+        print("Google no mostro el correo. Pagina:", pg.title(), pg.url.split("?")[0])
+        print(pg.inner_text("body")[:500])
+        sys.exit(1)
+    pg.fill("input[type=email]:visible", email)
     pg.keyboard.press("Enter")
     try:
         pg.wait_for_selector("input[type=password]:visible", timeout=20000)
