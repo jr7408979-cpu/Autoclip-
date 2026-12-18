@@ -30,8 +30,38 @@ events = collections.deque()   # (timestamp, peso)
 stop = threading.Event()
 
 
+LOGS = collections.deque(maxlen=12)
+STATE = {"estado": "arrancando", "clips": 0, "descartados_ia": 0, "ultimo": "", "inicio": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}
+
+
 def log(*a):
-    print(time.strftime("%H:%M:%S"), *a, flush=True)
+    line = time.strftime("%H:%M:%S") + " " + " ".join(str(x) for x in a)
+    print(line, flush=True)
+    LOGS.append(time.strftime("%Y-%m-%d %H:%M:%S UTC ", time.gmtime()) + " ".join(str(x) for x in a))
+
+
+def status_loop():
+    """Publica cada minuto que esta haciendo la clipeadora (rama 'status', status.json)."""
+    import json
+    token = os.environ.get("GH_TOKEN")
+    if not token:
+        return
+    repo = f"https://x-access-token:{token}@github.com/{os.environ['GITHUB_REPOSITORY']}.git"
+    os.makedirs("statusrepo", exist_ok=True)
+    g = lambda *a: subprocess.run(["git", *a], cwd="statusrepo", capture_output=True, text=True)
+    if not os.path.isdir("statusrepo/.git"):
+        g("init", "-q", "-b", "status"); g("remote", "add", "origin", repo)
+        g("config", "user.name", "autoclips-bot"); g("config", "user.email", "autoclips-bot@users.noreply.github.com")
+    while True:
+        data = dict(STATE, actualizado=time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), log=list(LOGS)[::-1])
+        json.dump(data, open("statusrepo/status.json", "w"), ensure_ascii=False, indent=1)
+        g("add", "-A")
+        sha = g("commit-tree", g("write-tree").stdout.strip(), "-m", "status").stdout.strip()
+        if sha:
+            g("reset", "-q", "--soft", sha); g("push", "-q", "-f", "origin", "HEAD:status")
+        if stop.is_set() and STATE["estado"].startswith("apagada"):
+            return
+        time.sleep(60)
 
 
 def resolve():
@@ -74,7 +104,7 @@ def buffer_proc(stream_url):
     for f in glob.glob(f"{BUF}/*.ts"):
         os.remove(f)
     wrap = math.ceil(240 / SEG)
-    return subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", stream_url, "-c", "copy",
+    return subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-reconnect", "1", "-reconnect_streamed", "1", "-i", stream_url, "-c", "copy",
                              "-f", "segment", "-segment_time", str(SEG), "-segment_wrap", str(wrap),
                              "-reset_timestamps", "1", f"{BUF}/s%03d.ts"])
 
@@ -238,10 +268,14 @@ def process_clip(n, cur, base, why):
         make_clip(path, f"list_{n}.txt")
         ai = ai_judge(path, f"a_{n}.mp3")
         if ai and isinstance(ai.get("score"), (int, float)) and ai["score"] < 4:
-            log(f"IA lo descarto ({ai.get('score')}): {ai.get('motivo')}")
+            STATE["descartados_ia"] += 1
+            log(f"IA lo descarto ({ai.get('score')}/10): {ai.get('motivo')}")
         else:
             with WORK_LOCK:
-                log("Clip guardado para revisar:", save_for_review(path, n, cur, base, ai, why))
+                cid = save_for_review(path, n, cur, base, ai, why)
+                STATE["clips"] += 1
+                STATE["ultimo"] = cid
+                log(f"Clip nuevo listo en la pagina: {cid}" + (f" (IA {ai.get('score')}/10: {ai.get('titulo')})" if ai else ""))
     except Exception as e:
         log("Error con el clip:", e)
     finally:
@@ -252,10 +286,13 @@ def process_clip(n, cur, base, why):
 
 def main():
     started = time.time()
+    threading.Thread(target=status_loop, daemon=True).start()
+    STATE["estado"] = "conectando al live"
     video_id, stream = resolve()
     log(f"Live encontrado: {video_id}. Clips de {CLIP_SECONDS}s.")
     threading.Thread(target=chat_thread, args=(video_id,), daemon=True).start()
     proc = buffer_proc(stream)
+    STATE["estado"] = "mirando el live"
     last_clip, clips, fails = 0, 0, 0
     while not stop.is_set() and time.time() - started < MAX_RUNTIME and clips < MAX_CLIPS:
         time.sleep(3)
@@ -283,7 +320,7 @@ def main():
         elif now - max(last_clip, started) > MAX_GAP and cur >= base:
             why = "mejor momento reciente"
         if why:
-            log(f"Momento detectado ({why}). Cortando...")
+            log(f"Momento detectado ({why}). Cortando y revisando con IA...")
             last_clip = now
             clips += 1
             threading.Thread(target=process_clip, args=(clips, cur, base, why), daemon=True).start()
@@ -292,7 +329,9 @@ def main():
             t.join(timeout=600)
     stop.set()
     proc.terminate()
-    log(f"Fin. {clips} clip(s).")
+    log(f"Turno terminado. {clips} momento(s) detectados. El siguiente turno arranca solo.")
+    STATE["estado"] = "apagada (cambio de turno)"
+    time.sleep(70)
 
 
 if __name__ == "__main__":

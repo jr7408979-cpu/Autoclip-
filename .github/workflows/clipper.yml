@@ -38,7 +38,7 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - uses: FedericoCarboni/setup-ffmpeg@v3
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q -r requirements-clipper.txt
       - name: Recuperar perfil de Chrome
         uses: actions/cache/restore@v4
