@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-002755",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@20c1276e0ab2eeb112aa80639a8d1b082dcfae73/clip_20261218-002755.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@20c1276e0ab2eeb112aa80639a8d1b082dcfae73/clip_20261218-002755.jpg",
+  "at": "2026-12-18 00:28 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.0,
+  "ai_reason": "Conversación tranquila y casual en el mueble sin conflicto ni drama.",
+  "ai_votes": {
+   "Gemini": 3,
+   "Groq": 3
+  },
+  "title": "Hablando de cómo meterle mano a TikTok y los algoritmos #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-001804",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1f5ffb5015074b04d5e42c7553eb780275107eb2/clip_20261218-001804.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1f5ffb5015074b04d5e42c7553eb780275107eb2/clip_20261218-001804.jpg",
