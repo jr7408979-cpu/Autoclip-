@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-074911",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1ff5dc9f4d981cc10ba8d2a5d1fd8a0fd94572b1/clip_20261218-074911.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1ff5dc9f4d981cc10ba8d2a5d1fd8a0fd94572b1/clip_20261218-074911.jpg",
+  "at": "2026-12-18 07:49 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +6 dB",
+  "ai_score": 8.0,
+  "ai_reason": "Pelea verbal tensa con acusaciones entre participantes del reality.",
+  "ai_votes": {
+   "Gemini": 8
+  },
+  "title": "Discusión intensa y chismes en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-074804",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6b272359a3c0257190053b9ef34021f751cffd4d/clip_20261218-074804.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6b272359a3c0257190053b9ef34021f751cffd4d/clip_20261218-074804.jpg",
