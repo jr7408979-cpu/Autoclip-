@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-023837",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@676174f50544564b2300d07359397770ec8faa02/clip_20261218-023837.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@676174f50544564b2300d07359397770ec8faa02/clip_20261218-023837.jpg",
+  "at": "2026-12-18 02:38 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.0,
+  "ai_reason": "Grupo musical tocando merengue típico en vivo.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 2
+  },
+  "title": "Tocando música típica en el escenario #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-023537",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@ebfb622cc9f5834ae9d37472c3ac2bd68c0fd096/clip_20261218-023537.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@ebfb622cc9f5834ae9d37472c3ac2bd68c0fd096/clip_20261218-023537.jpg",
