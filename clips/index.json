@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-022642",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@fec6170b52462cbeea02162743b11d5ab3cf2456/clip_20261218-022642.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@fec6170b52462cbeea02162743b11d5ab3cf2456/clip_20261218-022642.jpg",
+  "at": "2026-12-18 02:26 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 7.0,
+  "ai_reason": "Hablan de cuentas y dinero con tono cómico y chismes.",
+  "ai_votes": {
+   "Gemini": 6,
+   "Groq": 8
+  },
+  "title": "Suma y sigue en la casa de Alofoke #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-022344",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@969e2aaed945d79dbfb5b27344014e8fb8649f27/clip_20261218-022344.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@969e2aaed945d79dbfb5b27344014e8fb8649f27/clip_20261218-022344.jpg",
