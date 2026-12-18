@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-184214",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f336a321c66f12742b7edadbdf5dd70d5572e99e/clip_20261218-184214.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f336a321c66f12742b7edadbdf5dd70d5572e99e/clip_20261218-184214.jpg",
+  "at": "2026-12-18 18:42 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +7 dB",
+  "ai_score": 6.0,
+  "ai_reason": "Debate animado sobre el costo de pasajes aéreos en un reality.",
+  "ai_votes": {
+   "Gemini": 6
+  },
+  "title": "Discusión sobre los precios de los vuelos a Dubai y Jamaica #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-183932",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@7c74960d79cf4f439e4e2827ccde5067341122df/clip_20261218-183932.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@7c74960d79cf4f439e4e2827ccde5067341122df/clip_20261218-183932.jpg",
