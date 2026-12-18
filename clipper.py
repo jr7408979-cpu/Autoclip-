@@ -119,12 +119,12 @@ def make_clip(path, listfile="list.txt"):
     if len(segs) * SEG < 50:
         raise RuntimeError("Todavia no hay suficiente buffer")
     src = "concat:" + "|".join(segs)   # union byte a byte: el audio y el video quedan en sincronia
-    vf = ("[0:v]split[a][b];[a]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,boxblur=20:5[bg];"
-          "[b]crop=ih*4/3:ih,scale=720:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
+    vf = ("[0:v]split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=8:2,scale=1080:1920[bg];"
+          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-fflags", "+genpts", "-i", src,
                     "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-t", str(CLIP_SECONDS),
                     "-af", "aresample=async=1000", "-fps_mode", "cfr", "-r", "30",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "1400k", "-bufsize", "2800k",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "1500k", "-bufsize", "3000k",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", path], check=True, timeout=600)
 
 
