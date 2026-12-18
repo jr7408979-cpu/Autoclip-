@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-101617",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@216dff8e5f065318ec16d1e02e80d548e254afe8/clip_20261218-101617.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@216dff8e5f065318ec16d1e02e80d548e254afe8/clip_20261218-101617.jpg",
+  "at": "2026-12-18 10:16 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.0,
+  "ai_reason": "Habla solo sobre secretos y comida, poco contenido viral.",
+  "ai_votes": {
+   "Gemini": 3,
+   "Groq": 3
+  },
+  "title": "Hablando solo y reflexionando #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-101323",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@0f226951335d472fab8efb52a0a6edce09ccaebf/clip_20261218-101323.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@0f226951335d472fab8efb52a0a6edce09ccaebf/clip_20261218-101323.jpg",
