@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-090903",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@56ac752a0d1811f08171af6d2d537b95b0b90c52/clip_20261218-090903.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@56ac752a0d1811f08171af6d2d537b95b0b90c52/clip_20261218-090903.jpg",
+  "at": "2026-12-18 09:09 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.0,
+  "ai_reason": "Pelea intensa y polémica por un beso entre participantes.",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 8
+  },
+  "title": "La discusión por el beso en la cocina #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-090646",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@7533d9a63e36a7c76cf3ef51b2ea7a805fa62963/clip_20261218-090646.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@7533d9a63e36a7c76cf3ef51b2ea7a805fa62963/clip_20261218-090646.jpg",
