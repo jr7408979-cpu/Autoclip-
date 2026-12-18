@@ -21,10 +21,13 @@
   "seconds": 90,
   "chat": 0,
   "normal": 0.0,
-  "status": "pendiente",
+  "status": "publicado",
   "why": "audio +7 dB",
   "ai_score": null,
   "ai_reason": null,
-  "title": "La Casa de Alofoke 3 🔥 #lacasadealofoke #alofoke #clips"
+  "title": "La Casa de Alofoke 3 🔥 #lacasadealofoke #alofoke #clips",
+  "publish_id": "v_pub_file~v2-1.7720431849943681055",
+  "tiktok_status": "PUBLISH_COMPLETE",
+  "published_at": "2026-12-18 00:19 UTC"
  }
 ]
