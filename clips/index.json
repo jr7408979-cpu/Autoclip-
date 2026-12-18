@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-041435",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6f5da36012af9ca254806108b5c447bc6250d293/clip_20261218-041435.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6f5da36012af9ca254806108b5c447bc6250d293/clip_20261218-041435.jpg",
+  "at": "2026-12-18 04:14 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 5.0,
+  "ai_reason": "Discusión intensa entre los participantes de la casa",
+  "ai_votes": {
+   "Gemini": 5,
+   "Groq": 5
+  },
+  "title": "Alegato y discusiones acaloradas en la cocina #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-041143",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@eb0db329a33ded2384b888e5f2e0c62b64e74433/clip_20261218-041143.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@eb0db329a33ded2384b888e5f2e0c62b64e74433/clip_20261218-041143.jpg",
