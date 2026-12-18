@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-211939",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d4b3590b4778529380c86d1919f2d526fdeee03d/clip_20261218-211939.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d4b3590b4778529380c86d1919f2d526fdeee03d/clip_20261218-211939.jpg",
+  "at": "2026-12-18 21:20 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +11 dB",
+  "ai_score": 3.5,
+  "ai_reason": "Muestra la llegada de un autobús turístico al reality.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 3
+  },
+  "title": "Llegó la guagua a la casa de Alofoke #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-211833",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@67d5ac322c5fded9a4a670f84d482ae351e9e6db/clip_20261218-211833.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@67d5ac322c5fded9a4a670f84d482ae351e9e6db/clip_20261218-211833.jpg",
