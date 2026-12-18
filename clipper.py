@@ -65,6 +65,17 @@ def status_loop():
 
 
 def resolve():
+    for intento in range(4):
+        try:
+            return _resolve()
+        except RuntimeError as e:
+            log(f"YouTube no abrio el live (intento {intento + 1}/4). Reintento en 45 s.")
+            if intento == 3:
+                raise
+            time.sleep(45)
+
+
+def _resolve():
     base = ["yt-dlp", "--no-warnings", "-f", "best[height<=720]/best", "--print", "id", "-g"]
     if os.environ.get("YT_COOKIES"):
         with open("cookies.txt", "w") as f:
