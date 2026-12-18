@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-014917",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@cf47c47c3b1896532a091d8024a79a2b74df478c/clip_20261218-014917.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@cf47c47c3b1896532a091d8024a79a2b74df478c/clip_20261218-014917.jpg",
+  "at": "2026-12-18 01:49 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 6.5,
+  "ai_reason": "Fuerte discusión y desorden por maletas entre los participantes.",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 5
+  },
+  "title": "Relevo de maletas y gritos en el vestidor #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-014702",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f56477921ec4d9491e2ae217b473b958ba588ec2/clip_20261218-014702.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f56477921ec4d9491e2ae217b473b958ba588ec2/clip_20261218-014702.jpg",
