@@ -224,12 +224,12 @@ def _pick(url, key, prefer, free_only=False):
     if url in _MODELS:
         return _MODELS[url]
     try:
-        ids = [m["id"] for m in requests.get(url, headers={"Authorization": f"Bearer {key}"}, timeout=30).json().get("data", [])]
+        ids = [m["id"] for m in requests.get(url.split("#")[0], headers={"Authorization": f"Bearer {key}"}, timeout=30).json().get("data", [])]
     except Exception:
         ids = []
     if free_only:
         ids = [i for i in ids if i.endswith(":free")]
-    pick = next((i for p in prefer for i in ids if p in i), ids[0] if ids else None)
+    pick = next((i for p in prefer for i in ids if p in i.lower()), ids[0] if ids else None)
     _MODELS[url] = pick
     return pick
 
@@ -262,9 +262,12 @@ def multi_judge(path, mp3):
             if v: votes.append(("Groq", v))
         ok = os.environ.get("OPENROUTER_API_KEY")
         if ok:
-            m = _pick("https://openrouter.ai/api/v1/models", ok, ["deepseek", "llama-3.3-70b", "qwen", "gemma", "mistral"], free_only=True)
-            v = m and chat_judge("OpenRouter", "https://openrouter.ai/api/v1", ok, m, text)
-            if v: votes.append(("OpenRouter", v))
+            for fam in ("deepseek", "llama", "qwen", "gemma", "mistral"):
+                if sum(1 for n, _ in votes if n.startswith("OR-")) >= 3:
+                    break
+                m = _pick(f"https://openrouter.ai/api/v1/models#{fam}", ok, [fam], free_only=True)
+                v = m and fam in m and chat_judge("OpenRouter", "https://openrouter.ai/api/v1", ok, m, text)
+                if v: votes.append((f"OR-{fam}", v))
     scores = [float(v["score"]) for _, v in votes if isinstance(v.get("score"), (int, float))]
     if not scores:
         return None
