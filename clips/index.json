@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-031427",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@df2b17475228dc9a3004105762311bee8bf153ed/clip_20261218-031427.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@df2b17475228dc9a3004105762311bee8bf153ed/clip_20261218-031427.jpg",
+  "at": "2026-12-18 03:14 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.0,
+  "ai_reason": "Presentación musical en vivo dentro del reality show.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 2
+  },
+  "title": "Música y ambiente en el reality #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-031136",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@964f9c81ab8b224a7ef20c72c5ac15996d5672d3/clip_20261218-031136.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@964f9c81ab8b224a7ef20c72c5ac15996d5672d3/clip_20261218-031136.jpg",
