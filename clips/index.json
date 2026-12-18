@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-045743",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4fd5c5fcc858bef347a876ef6060ee7c61041a62/clip_20261218-045743.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4fd5c5fcc858bef347a876ef6060ee7c61041a62/clip_20261218-045743.jpg",
+  "at": "2026-12-18 04:57 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.5,
+  "ai_reason": "Análisis de puntuaciones y movimientos en la tabla.",
+  "ai_votes": {
+   "Gemini": 5,
+   "Groq": 4
+  },
+  "title": "Revisando la tabla de posiciones en La Casa de Alofoke #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-045457",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@514e4ac5cc72329d5a93f201d0226f8e5412b273/clip_20261218-045457.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@514e4ac5cc72329d5a93f201d0226f8e5412b273/clip_20261218-045457.jpg",
