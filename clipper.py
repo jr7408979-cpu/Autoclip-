@@ -76,7 +76,7 @@ def resolve():
 
 
 def _resolve():
-    base = ["yt-dlp", "--no-warnings", "-f", "best[height<=720]/best", "--print", "id", "-g"]
+    base = ["yt-dlp", "--no-warnings", "-f", "best[height<=1080]/best", "--print", "id", "-g"]
     if os.environ.get("YT_COOKIES"):
         with open("cookies.txt", "w") as f:
             f.write(os.environ["YT_COOKIES"])
@@ -141,7 +141,7 @@ def make_clip(path, listfile="list.txt"):
                     *(["-i", logo] if logo else []),
                     "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-t", str(CLIP_SECONDS),
                     "-af", "aresample=async=1000", "-fps_mode", "cfr", "-r", "30",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "1500k", "-bufsize", "3000k",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "1550k", "-bufsize", "3100k",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", path], check=True, timeout=600)
 
 
