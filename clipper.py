@@ -325,6 +325,7 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "20", "-i", video,
                     "-frames:v", "1", "-vf", "scale=360:-2", thumb], check=True)
     sha = publish_media(video, thumb)
+    tg_video = video
     base_url = f"https://cdn.jsdelivr.net/gh/{os.environ['GITHUB_REPOSITORY']}@{sha}/"
     for attempt in range(3):
         git("pull", "--rebase", "-q")
@@ -343,6 +344,12 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
         if git("push", "-q").returncode == 0:
             break
         git("reset", "-q", "--hard", "origin/main")
+    try:
+        import telegram_bot
+        if telegram_bot.enabled():
+            telegram_bot.send_clip(tg_video, cid, idx[0])
+    except Exception as e:
+        log("Telegram no pudo mandar el clip:", e)
     for f in (video, thumb):
         if os.path.exists(f):
             os.remove(f)
@@ -380,6 +387,13 @@ def process_clip(n, cur, base, why):
 def main():
     started = time.time()
     threading.Thread(target=status_loop, daemon=True).start()
+    try:
+        import telegram_bot
+        if telegram_bot.enabled():
+            threading.Thread(target=telegram_bot.loop, args=(stop, WORK_LOCK, log), daemon=True).start()
+            log("Bot de Telegram escuchando.")
+    except Exception as e:
+        log("Telegram no arranco:", e)
     STATE["estado"] = "conectando al live"
     video_id, stream = resolve()
     log(f"Live encontrado: {video_id}. Clips de {CLIP_SECONDS}s.")

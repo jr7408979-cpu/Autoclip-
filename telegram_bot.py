@@ -1,0 +1,170 @@
+"""Bot de Telegram de la clipeadora.
+Manda cada clip nuevo al dueno con botones Publicar / Descartar, y los ejecuta el mismo
+(no necesita GitHub ni a Hark). Si respondes al video con un texto, lo publica con ese texto.
+El primer chat que mande /start queda como dueno (se guarda en state/telegram_owner.txt).
+"""
+import json, os, re, subprocess, threading, time
+import requests
+
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+API = f"https://api.telegram.org/bot{TOKEN}"
+OWNER_FILE = "state/telegram_owner.txt"
+_lock = threading.Lock()
+
+
+def enabled():
+    return bool(TOKEN)
+
+
+def _git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True)
+
+
+def owner():
+    try:
+        return int(open(OWNER_FILE).read().strip())
+    except Exception:
+        return None
+
+
+def _save_owner(chat_id, work_lock):
+    with work_lock:
+        os.makedirs("state", exist_ok=True)
+        open(OWNER_FILE, "w").write(str(chat_id))
+        for _ in range(3):
+            _git("add", OWNER_FILE); _git("commit", "-q", "-m", "Dueno del bot de Telegram")
+            if _git("push", "-q").returncode == 0:
+                break
+            _git("pull", "--rebase", "-q")
+
+
+def send(text, chat=None, **kw):
+    chat = chat or owner()
+    if not (TOKEN and chat):
+        return None
+    try:
+        return requests.post(f"{API}/sendMessage", json={"chat_id": chat, "text": text, **kw}, timeout=30).json()
+    except Exception:
+        return None
+
+
+def send_clip(video_path, cid, clip):
+    """Manda el video al dueno con botones."""
+    chat = owner()
+    if not (TOKEN and chat):
+        return
+    votes = clip.get("ai_votes") or {}
+    vt = ", ".join(f"{k.replace('OR-', '')} {v}" for k, v in votes.items())
+    cap = (f"🎬 {clip.get('title', '')}\n\n"
+           f"IA: {clip.get('ai_score', '?')}/10" + (f" ({vt})" if vt else "") + "\n"
+           f"Motivo: {clip.get('why', '')}\n"
+           f"ID: {cid}\n\nResponde a este video con otro texto si quieres cambiar el titulo.")
+    kb = {"inline_keyboard": [[{"text": "✅ Publicar", "callback_data": f"pub:{cid}"},
+                               {"text": "🗑 Descartar", "callback_data": f"des:{cid}"}]]}
+    for _ in range(3):
+        try:
+            with open(video_path, "rb") as f:
+                r = requests.post(f"{API}/sendVideo", timeout=300,
+                                  data={"chat_id": chat, "caption": cap[:1000], "supports_streaming": "true",
+                                        "reply_markup": json.dumps(kb)},
+                                  files={"video": (os.path.basename(video_path), f, "video/mp4")})
+            if r.ok:
+                return
+            time.sleep(5)
+        except Exception:
+            time.sleep(5)
+
+
+def _review(action, cid, caption, work_lock, log):
+    env = dict(os.environ)
+    if caption:
+        env["ISSUE_BODY"] = caption
+    with work_lock:
+        _git("pull", "--rebase", "-q")
+        r = subprocess.run(["python", "review.py", f"{action} {cid}"], capture_output=True, text=True, env=env)
+        out = (r.stdout + r.stderr).strip()[-300:]
+        if r.returncode == 0:
+            for _ in range(3):
+                _git("add", "clips/index.json", "state")
+                _git("commit", "-q", "-m", f"{action} clip {cid} (Telegram)")
+                if _git("push", "-q").returncode == 0:
+                    break
+                _git("pull", "--rebase", "-q")
+    log(f"Telegram: {action} {cid} -> {out[-120:]}")
+    return r.returncode == 0, out
+
+
+def _clear_buttons(msg, note):
+    try:
+        requests.post(f"{API}/editMessageReplyMarkup", timeout=20,
+                      json={"chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
+                            "reply_markup": {"inline_keyboard": [[{"text": note, "callback_data": "x"}]]}})
+    except Exception:
+        pass
+
+
+def loop(stop, work_lock, log):
+    """Escucha botones y mensajes mientras corre la clipeadora."""
+    if not TOKEN:
+        return
+    offset = None
+    while not stop.is_set():
+        try:
+            r = requests.get(f"{API}/getUpdates", timeout=60,
+                             params={"timeout": 50, "offset": offset, "allowed_updates": json.dumps(["message", "callback_query"])}).json()
+        except Exception:
+            time.sleep(5)
+            continue
+        for u in r.get("result", []):
+            offset = u["update_id"] + 1
+            try:
+                handle(u, work_lock, log)
+            except Exception as e:
+                log("Telegram error:", e)
+
+
+def handle(u, work_lock, log):
+    own = owner()
+    if "message" in u:
+        m = u["message"]
+        chat = m["chat"]["id"]
+        text = (m.get("text") or "").strip()
+        if own is None and text.startswith("/start") and m["chat"]["type"] == "private":
+            _save_owner(chat, work_lock)
+            send("✅ Listo, eres el dueno de la clipeadora. Te voy a mandar cada clip aqui con botones para publicar o descartar.", chat)
+            return
+        if chat != own:
+            return
+        if text.startswith("/estado") or text.startswith("/start"):
+            send("La clipeadora esta prendida y mirando el live. Te mando cada clip apenas sale.", chat)
+            return
+        rep = m.get("reply_to_message") or {}
+        mm = re.search(r"ID: (\d{8}-\d{6})", rep.get("caption") or "")
+        if mm and text:
+            send("Publicando con tu texto...", chat)
+            ok, out = _review("publicar", mm.group(1), text, work_lock, log)
+            send(("✅ Publicado en TikTok. " if ok else "❌ No se pudo: ") + out[-200:], chat)
+            if ok:
+                _clear_buttons(rep, "✅ Publicado")
+    elif "callback_query" in u:
+        q = u["callback_query"]
+        msg = q.get("message") or {}
+        if q["from"]["id"] != own and msg.get("chat", {}).get("id") != own:
+            return
+        data = q.get("data") or ""
+        requests.post(f"{API}/answerCallbackQuery", json={"callback_query_id": q["id"], "text": "Un momento..."}, timeout=20)
+        if ":" not in data:
+            return
+        act, cid = data.split(":", 1)
+        action = {"pub": "publicar", "des": "descartar"}.get(act)
+        if not action:
+            return
+        _clear_buttons(msg, "⏳ Publicando..." if action == "publicar" else "⏳ Borrando...")
+        ok, out = _review(action, cid, "", work_lock, log)
+        if ok:
+            _clear_buttons(msg, "✅ Publicado en TikTok" if action == "publicar" else "🗑 Descartado")
+        else:
+            kb = {"inline_keyboard": [[{"text": "✅ Publicar", "callback_data": f"pub:{cid}"},
+                                       {"text": "🗑 Descartar", "callback_data": f"des:{cid}"}]]}
+            requests.post(f"{API}/editMessageReplyMarkup", json={"chat_id": msg["chat"]["id"], "message_id": msg["message_id"], "reply_markup": kb}, timeout=20)
+            send("❌ No se pudo: " + out[-200:])
