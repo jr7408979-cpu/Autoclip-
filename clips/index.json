@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-043450",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e74794746706d13eb38549a52ca2c1a0f3463677/clip_20261218-043450.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e74794746706d13eb38549a52ca2c1a0f3463677/clip_20261218-043450.jpg",
+  "at": "2026-12-18 04:35 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.0,
+  "ai_reason": "Música en vivo y ambiente festivo sin drama ni pelea.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 2
+  },
+  "title": "Fiesta y ambiente en La Casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-043200",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@05b5acfc684d8e22adf442a920b8b0cc1050b8b5/clip_20261218-043200.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@05b5acfc684d8e22adf442a920b8b0cc1050b8b5/clip_20261218-043200.jpg",
