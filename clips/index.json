@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-131459",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@61627106c87fe117ab4994f4aaa4b3b7fa2e7336/clip_20261218-131459.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@61627106c87fe117ab4994f4aaa4b3b7fa2e7336/clip_20261218-131459.jpg",
+  "at": "2026-12-18 13:15 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +12 dB",
+  "ai_score": 4.0,
+  "ai_reason": "Conversacion reflexiva sobre la presion psicologica y la familia en la casa",
+  "ai_votes": {
+   "Gemini": 4
+  },
+  "title": "Reflexiones profundas en el reality #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-131359",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6f96770d2b19abc443f517c9f7e563471742f642/clip_20261218-131359.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6f96770d2b19abc443f517c9f7e563471742f642/clip_20261218-131359.jpg",
