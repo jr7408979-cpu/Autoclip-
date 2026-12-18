@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-182241",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@ca24d108efc740fdbfeaddda0f3acd4c573ec6a2/clip_20261218-182241.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@ca24d108efc740fdbfeaddda0f3acd4c573ec6a2/clip_20261218-182241.jpg",
+  "at": "2026-12-18 18:22 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.5,
+  "ai_reason": "Promesa de repartir dinero si gana el primer lugar",
+  "ai_votes": {
+   "Gemini": 6,
+   "Groq": 3
+  },
+  "title": "Si gano el primer lugar, regalo la mitad #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-182000",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d06ab8a634adbbd0bc00649f672824452376e1bb/clip_20261218-182000.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d06ab8a634adbbd0bc00649f672824452376e1bb/clip_20261218-182000.jpg",
