@@ -124,6 +124,9 @@ def score(now, start, end):
     return sum(w for t, w in events if now - end <= t < now - start)
 
 
+HQ_KBPS = max(1500, min(4000, int(44 * 8 * 1000 / max(CLIP_SECONDS, 1))))   # alta calidad, <45 MB para Telegram
+
+
 def make_clip(path, listfile="list.txt"):
     segs = sorted(glob.glob(f"{BUF}/*.ts"), key=os.path.getmtime)[:-1]   # el ultimo se esta escribiendo
     segs = segs[-math.ceil(CLIP_SECONDS / SEG):]
@@ -141,11 +144,19 @@ def make_clip(path, listfile="list.txt"):
                     *(["-i", logo] if logo else []),
                     "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-t", str(CLIP_SECONDS),
                     "-af", "aresample=async=1000", "-fps_mode", "cfr", "-r", "30",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "1550k", "-bufsize", "3100k",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-maxrate", f"{HQ_KBPS}k", "-bufsize", f"{HQ_KBPS * 2}k",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", path], check=True, timeout=600)
 
 
 LOUD = {}
+
+
+def make_preview(src, dst):
+    """Copia liviana (540x960) para la pagina; la de alta calidad va a Telegram/TikTok."""
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-vf", "scale=540:960",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-maxrate", "1200k", "-bufsize", "2400k",
+                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", dst], check=True, timeout=300)
+
 
 
 def seg_loudness():
@@ -337,11 +348,13 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
     import json
     cid = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
     video, thumb = f"clip_{cid}.mp4", f"clip_{cid}.jpg"
-    os.replace(path, video)
+    hq = f"hq_{cid}.mp4"
+    os.replace(path, hq)
+    make_preview(hq, video)
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "20", "-i", video,
                     "-frames:v", "1", "-vf", "scale=360:-2", thumb], check=True)
     sha = publish_media(video, thumb)
-    tg_video = video
+    tg_video = hq
     base_url = f"https://cdn.jsdelivr.net/gh/{os.environ['GITHUB_REPOSITORY']}@{sha}/"
     for attempt in range(3):
         git("pull", "--rebase", "-q")
@@ -376,7 +389,7 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
             threading.Thread(target=_tg, daemon=True).start()
     except Exception as e:
         log("Telegram no pudo mandar el clip:", e)
-    for f in (video, thumb):
+    for f in (video, thumb, hq):
         if os.path.exists(f):
             os.remove(f)
     return cid
