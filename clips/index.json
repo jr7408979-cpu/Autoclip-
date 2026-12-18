@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-020050",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@5708652ebd00d22b673204be6061769d13a63be4/clip_20261218-020050.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@5708652ebd00d22b673204be6061769d13a63be4/clip_20261218-020050.jpg",
+  "at": "2026-12-18 02:00 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 6.0,
+  "ai_reason": "Debate tenso entre los participantes sobre quién debe sacrificarse.",
+  "ai_votes": {
+   "Gemini": 6,
+   "Groq": 6
+  },
+  "title": "¡Tensión en La Casa: Discusión por votación y sacrificio! #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-015754",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bbbfbf849e4f310070c1c1970ff634859829dd5c/clip_20261218-015754.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bbbfbf849e4f310070c1c1970ff634859829dd5c/clip_20261218-015754.jpg",
