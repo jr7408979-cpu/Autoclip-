@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-094327",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@cb567e904b0dbc3ba343d5d0151ca1556ca63e78/clip_20261218-094327.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@cb567e904b0dbc3ba343d5d0151ca1556ca63e78/clip_20261218-094327.jpg",
+  "at": "2026-12-18 09:43 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 5.0,
+  "ai_reason": "Participantes conversan y agradecen el apoyo de la gente.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 6
+  },
+  "title": "Agradeciendo el apoyo en La Casa de Alofoke #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-094040",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@00634c4281fd2f63b079500570bdfb3379bc5532/clip_20261218-094040.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@00634c4281fd2f63b079500570bdfb3379bc5532/clip_20261218-094040.jpg",
