@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-052330",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4339a46158448b94251529d6a8ffcf049349f62e/clip_20261218-052330.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4339a46158448b94251529d6a8ffcf049349f62e/clip_20261218-052330.jpg",
+  "at": "2026-12-18 05:23 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Habla sobre el cansancio y la situación social actual con reflexión seria.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 4
+  },
+  "title": "El cansancio y la realidad de la calle #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-052043",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c255444db23176b79b2e7eb5b21672d327761d93/clip_20261218-052043.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c255444db23176b79b2e7eb5b21672d327761d93/clip_20261218-052043.jpg",
