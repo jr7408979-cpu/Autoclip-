@@ -237,7 +237,7 @@ def _pick(url, key, prefer, free_only=False):
 def chat_judge(name, base, key, model, text):
     import requests
     try:
-        r = requests.post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"}, timeout=90,
+        r = requests.post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"}, timeout=40,
                           json={"model": model, "messages": [{"role": "user", "content": PROMPT_TXT + text[:6000]}], "temperature": 0.3})
         if r.status_code == 200:
             return _json_from(r.json()["choices"][0]["message"]["content"])
@@ -248,33 +248,39 @@ def chat_judge(name, base, key, model, text):
 
 
 def multi_judge(path, mp3):
-    """Gemini (audio + imagenes) + Groq y OpenRouter (con la transcripcion de Whisper). Promedia los votos."""
-    votes = []
-    g = ai_judge(path, mp3)
-    if g:
-        votes.append(("Gemini", g))
-    text = groq_transcribe(mp3) if os.path.exists(mp3) else ""
+    """5 IAs en paralelo: Gemini (audio + imagenes) y, con la transcripcion de Whisper (Groq),
+    Llama en Groq y 3 modelos gratis de OpenRouter. Promedia los votos; ninguna puede atrasar mas de ~40 s."""
+    from concurrent.futures import ThreadPoolExecutor, wait
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-vn", "-ac", "1", "-b:a", "48k", mp3], check=True)
+    ex = ThreadPoolExecutor(max_workers=6)
+    jobs = {"Gemini": ex.submit(ai_judge, path, mp3)}
+    text = groq_transcribe(mp3)
     if text.strip():
         gk = os.environ.get("GROQ_API_KEY")
         if gk:
             m = _pick("https://api.groq.com/openai/v1/models", gk, ["llama-3.3-70b", "gpt-oss-120b", "llama", "qwen"])
-            v = m and chat_judge("Groq", "https://api.groq.com/openai/v1", gk, m, text)
-            if v: votes.append(("Groq", v))
+            if m:
+                jobs["Groq"] = ex.submit(chat_judge, "Groq", "https://api.groq.com/openai/v1", gk, m, text)
         ok = os.environ.get("OPENROUTER_API_KEY")
         if ok:
+            n = 0
             for fam in ("deepseek", "llama", "qwen", "gemma", "mistral"):
-                if sum(1 for n, _ in votes if n.startswith("OR-")) >= 3:
+                if n >= 3:
                     break
                 m = _pick(f"https://openrouter.ai/api/v1/models#{fam}", ok, [fam], free_only=True)
-                v = m and fam in m and chat_judge("OpenRouter", "https://openrouter.ai/api/v1", ok, m, text)
-                if v: votes.append((f"OR-{fam}", v))
+                if m and fam in m.lower():
+                    jobs[f"OR-{fam}"] = ex.submit(chat_judge, "OpenRouter", "https://openrouter.ai/api/v1", ok, m, text)
+                    n += 1
+    wait(list(jobs.values()), timeout=45)
+    votes = [(k, f.result()) for k, f in jobs.items() if f.done() and not f.exception() and f.result()]
+    ex.shutdown(wait=False, cancel_futures=True)
     scores = [float(v["score"]) for _, v in votes if isinstance(v.get("score"), (int, float))]
     if not scores:
         return None
-    best = votes[0][1]
-    return {"score": round(sum(scores) / len(scores), 1), "titulo": best.get("titulo"),
-            "motivo": best.get("motivo"), "votos": {n: v.get("score") for n, v in votes},
-            "texto": text[:300]}
+    best = dict(votes)
+    lead = best.get("Gemini") or votes[0][1]
+    return {"score": round(sum(scores) / len(scores), 1), "titulo": lead.get("titulo"),
+            "motivo": lead.get("motivo"), "votos": {n: v.get("score") for n, v in votes}, "texto": text[:300]}
 
 
 def git(*args):
