@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-183840",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@774f8ef6672437fd045a49d880d50f697a2d01fd/clip_20261218-183840.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@774f8ef6672437fd045a49d880d50f697a2d01fd/clip_20261218-183840.jpg",
+  "at": "2026-12-18 18:38 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Hablan de sorpresas al ver la tabla de posiciones.",
+  "ai_votes": {
+   "Gemini": 5,
+   "Groq": 3
+  },
+  "title": "Se van a sorprender cuando vean esa tabla #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-183549",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6279f9885f0a410f34ff0629ce95f87422c9b5ca/clip_20261218-183549.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6279f9885f0a410f34ff0629ce95f87422c9b5ca/clip_20261218-183549.jpg",
