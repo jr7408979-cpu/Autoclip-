@@ -58,7 +58,7 @@ def resolve():
 def chat_thread(video_id):
     from chat_downloader import ChatDownloader
     try:
-        for m in ChatDownloader().get_chat(f"https://www.youtube.com/watch?v={video_id}"):
+        for m in ChatDownloader(cookies="cookies.txt" if os.path.exists("cookies.txt") else None).get_chat(f"https://www.youtube.com/watch?v={video_id}"):
             if stop.is_set():
                 return
             w = 2 if HYPE.search(m.get("message") or "") else 1
@@ -91,11 +91,11 @@ def make_clip(path):
     with open("list.txt", "w") as f:
         f.writelines(f"file '{s}'\n" for s in segs)
     vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:5[bg];"
-          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
+          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,scale=720:1280,format=yuv420p[v]")
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt",
                     "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-t", str(CLIP_SECONDS),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-r", "30",
-                    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", path], check=True, timeout=600)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "700k", "-bufsize", "1400k", "-r", "30",
+                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", path], check=True, timeout=600)
 
 
 LOUD = {}
@@ -136,7 +136,7 @@ def ai_judge(path):
               "\"motivo\": \"max 12 palabras\"}")
     body = {"contents": [{"parts": [{"text": prompt}, {"inline_data": {"mime_type": "audio/mp3", "data": audio}}]}],
             "generationConfig": {"response_mime_type": "application/json"}}
-    for model in (os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"), "gemini-2.0-flash"):
+    for model in (os.environ.get("GEMINI_MODEL", "gemini-flash-latest"), "gemini-3.5-flash-lite"):
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               params={"key": key}, json=body, timeout=90)
@@ -153,6 +153,35 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True)
 
 
+def publish_media(video, thumb, keep=60):
+    """Guarda el clip en la rama 'media' (un solo commit con los ultimos clips) y devuelve el sha.
+    Se sirve por jsDelivr con el tipo correcto para que el video se reproduzca en el telefono."""
+    import shutil
+    repo = f"https://x-access-token:{os.environ['GH_TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}.git"
+    if not os.path.isdir("media/.git"):
+        r = subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", "media", repo, "media"])
+        if r.returncode != 0:
+            os.makedirs("media", exist_ok=True)
+            subprocess.run(["git", "init", "-q", "-b", "media"], cwd="media")
+            subprocess.run(["git", "remote", "add", "origin", repo], cwd="media")
+    m = lambda *a: subprocess.run(["git", *a], cwd="media", capture_output=True, text=True)
+    m("config", "user.name", "autoclips-bot"); m("config", "user.email", "autoclips-bot@users.noreply.github.com")
+    shutil.copy(video, "media/" + os.path.basename(video)); shutil.copy(thumb, "media/" + os.path.basename(thumb))
+    vids = sorted(glob.glob("media/clip_*.mp4"))
+    for old in vids[:-keep]:
+        for f in (old, old[:-4] + ".jpg"):
+            if os.path.exists(f):
+                os.remove(f)
+    m("add", "-A")
+    tree = m("write-tree").stdout.strip()
+    sha = m("commit-tree", tree, "-m", "clips").stdout.strip()
+    m("reset", "-q", "--soft", sha)
+    r = m("push", "-q", "-f", "origin", "HEAD:media")
+    if r.returncode != 0:
+        raise RuntimeError("No pude subir el clip: " + r.stderr[-200:].replace(os.environ["GH_TOKEN"], "***"))
+    return sha
+
+
 def save_for_review(path, n, cur, base, ai=None, why=""):
     """Sube el clip a la Release 'clips' y lo anota en clips/index.json como pendiente."""
     import json
@@ -161,8 +190,8 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
     os.replace(path, video)
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "20", "-i", video,
                     "-frames:v", "1", "-vf", "scale=360:-2", thumb], check=True)
-    subprocess.run(["gh", "release", "upload", "clips", video, thumb, "--clobber"], check=True)
-    base_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/clips/"
+    sha = publish_media(video, thumb)
+    base_url = f"https://cdn.jsdelivr.net/gh/{os.environ['GITHUB_REPOSITORY']}@{sha}/"
     for attempt in range(3):
         git("pull", "--rebase", "-q")
         idx_path = "clips/index.json"
