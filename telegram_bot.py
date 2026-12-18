@@ -64,7 +64,7 @@ def send_clip(video_path, cid, clip):
     for _ in range(3):
         try:
             with open(video_path, "rb") as f:
-                r = requests.post(f"{API}/sendVideo", timeout=300,
+                r = requests.post(f"{API}/sendVideo", timeout=120,
                                   data={"chat_id": chat, "caption": cap[:1000], "supports_streaming": "true",
                                         "reply_markup": json.dumps(kb)},
                                   files={"video": (os.path.basename(video_path), f, "video/mp4")})

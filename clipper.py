@@ -106,7 +106,7 @@ def buffer_proc(stream_url):
     wrap = math.ceil(240 / SEG)
     return subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-reconnect", "1", "-reconnect_streamed", "1", "-i", stream_url, "-c", "copy",
                              "-f", "segment", "-segment_time", str(SEG), "-segment_wrap", str(wrap),
-                             "-reset_timestamps", "1", f"{BUF}/s%03d.ts"])
+                             "-reset_timestamps", "0", f"{BUF}/s%03d.ts"])
 
 
 def score(now, start, end):
@@ -118,14 +118,14 @@ def make_clip(path, listfile="list.txt"):
     segs = segs[-math.ceil(CLIP_SECONDS / SEG):]
     if len(segs) * SEG < 50:
         raise RuntimeError("Todavia no hay suficiente buffer")
-    with open(listfile, "w") as f:
-        f.writelines(f"file '{s}'\n" for s in segs)
-    vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:5[bg];"
-          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,scale=720:1280,format=yuv420p[v]")
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", listfile,
+    src = "concat:" + "|".join(segs)   # union byte a byte: el audio y el video quedan en sincronia
+    vf = ("[0:v]split[a][b];[a]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,boxblur=20:5[bg];"
+          "[b]crop=ih*4/3:ih,scale=720:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-fflags", "+genpts", "-i", src,
                     "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-t", str(CLIP_SECONDS),
-                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26", "-maxrate", "700k", "-bufsize", "1400k", "-r", "30",
-                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", path], check=True, timeout=600)
+                    "-af", "aresample=async=1000", "-fps_mode", "cfr", "-r", "30",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "1400k", "-bufsize", "2800k",
+                    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", path], check=True, timeout=600)
 
 
 LOUD = {}
@@ -179,13 +179,12 @@ def ai_judge(path, mp3="a.mp3"):
     for model in (os.environ.get("GEMINI_MODEL", "gemini-flash-latest"), "gemini-3.5-flash-lite"):
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              params={"key": key}, json=body, timeout=90)
+                              params={"key": key}, json=body, timeout=40)
             if r.status_code == 200:
                 txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 return json.loads(txt)
             log(f"Gemini {model}: {r.status_code}")
-            if r.status_code == 429:
-                time.sleep(20)
+
         except Exception as e:
             log("Gemini error:", e)
     return None
@@ -212,7 +211,7 @@ def groq_transcribe(mp3):
     try:
         r = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", headers={"Authorization": f"Bearer {key}"},
                           files={"file": ("a.mp3", open(mp3, "rb"), "audio/mpeg")},
-                          data={"model": "whisper-large-v3-turbo", "language": "es"}, timeout=90)
+                          data={"model": "whisper-large-v3-turbo", "language": "es"}, timeout=30)
         return r.json().get("text", "") if r.status_code == 200 else ""
     except Exception as e:
         log("Groq whisper error:", e)
@@ -224,7 +223,7 @@ def _pick(url, key, prefer, free_only=False):
     if url in _MODELS:
         return _MODELS[url]
     try:
-        ids = [m["id"] for m in requests.get(url.split("#")[0], headers={"Authorization": f"Bearer {key}"}, timeout=30).json().get("data", [])]
+        ids = [m["id"] for m in requests.get(url.split("#")[0], headers={"Authorization": f"Bearer {key}"}, timeout=15).json().get("data", [])]
     except Exception:
         ids = []
     if free_only:
@@ -347,7 +346,16 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
     try:
         import telegram_bot
         if telegram_bot.enabled():
-            telegram_bot.send_clip(tg_video, cid, idx[0])
+            import shutil
+            tg_copy = f"tg_{cid}.mp4"
+            shutil.copy(tg_video, tg_copy)
+            def _tg(path=tg_copy, c=cid, item=dict(idx[0])):
+                try:
+                    telegram_bot.send_clip(path, c, item)
+                finally:
+                    if os.path.exists(path):
+                        os.remove(path)
+            threading.Thread(target=_tg, daemon=True).start()
     except Exception as e:
         log("Telegram no pudo mandar el clip:", e)
     for f in (video, thumb):
