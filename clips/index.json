@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-021509",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e4f0a20fd2789d6d94b7860ad5aa87be5f65342c/clip_20261218-021509.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e4f0a20fd2789d6d94b7860ad5aa87be5f65342c/clip_20261218-021509.jpg",
+  "at": "2026-12-18 02:15 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Debate serio sobre quedarse o irse por motivos familiares.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 4
+  },
+  "title": "Discusión sobre sacrificios y permanencia en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-021212",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@20a1b8bb84586891471ca6e2b80d553cd6193c69/clip_20261218-021212.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@20a1b8bb84586891471ca6e2b80d553cd6193c69/clip_20261218-021212.jpg",
