@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-041143",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@eb0db329a33ded2384b888e5f2e0c62b64e74433/clip_20261218-041143.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@eb0db329a33ded2384b888e5f2e0c62b64e74433/clip_20261218-041143.jpg",
+  "at": "2026-12-18 04:11 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.0,
+  "ai_reason": "Pelea verbal y debate por marcas de ropa entre los habitantes.",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 8
+  },
+  "title": "Discusión intensa por marcas y cadenas en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-040850",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d9ee09a00bdcd2be47548829bcedb15b29ac54b3/clip_20261218-040850.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d9ee09a00bdcd2be47548829bcedb15b29ac54b3/clip_20261218-040850.jpg",
