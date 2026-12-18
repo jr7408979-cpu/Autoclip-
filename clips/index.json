@@ -7,7 +7,7 @@
   "seconds": 90,
   "chat": 0,
   "normal": 0.0,
-  "status": "pendiente",
+  "status": "publicado",
   "why": "mejor momento reciente",
   "ai_score": 5.0,
   "ai_reason": "Baile y diversion de los participantes en el reality",
@@ -15,7 +15,10 @@
    "Gemini": 7,
    "Groq": 3
   },
-  "title": "Los muchachos bailando y gozando en la casa #lacasadealofoke #alofoke"
+  "title": "Los muchachos bailando y gozando en la casa #lacasadealofoke #alofoke",
+  "publish_id": "v_pub_file~v2-1.7720440541825239071",
+  "tiktok_status": "PUBLISH_COMPLETE",
+  "published_at": "2026-12-18 01:00 UTC"
  },
  {
   "id": "20261218-005118",
