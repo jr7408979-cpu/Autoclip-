@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-044331",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@36f404fe1542688d0c7428e8c785ce66d3d623e7/clip_20261218-044331.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@36f404fe1542688d0c7428e8c785ce66d3d623e7/clip_20261218-044331.jpg",
+  "at": "2026-12-18 04:43 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 5.0,
+  "ai_reason": "Los participantes disfrutan bailando musica tipica dominicana en vivo.",
+  "ai_votes": {
+   "Gemini": 3,
+   "Groq": 7
+  },
+  "title": "A bailar tipico en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-044046",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d41fcc64349b6ae0a0ba4084ac63eb407119880a/clip_20261218-044046.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d41fcc64349b6ae0a0ba4084ac63eb407119880a/clip_20261218-044046.jpg",
