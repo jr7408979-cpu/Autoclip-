@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-034600",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@3b2baac2a9c637cfd70488ccd22cd39ba4c6b778/clip_20261218-034600.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@3b2baac2a9c637cfd70488ccd22cd39ba4c6b778/clip_20261218-034600.jpg",
+  "at": "2026-12-18 03:46 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 5.0,
+  "ai_reason": "No ocurre ninguna pelea, chisme o baile interesante.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 6
+  },
+  "title": "Momento aburrido en la casa sin mucha acción #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-034308",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6df190ff83a28481baae4c833f5e2c7917e17e30/clip_20261218-034308.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6df190ff83a28481baae4c833f5e2c7917e17e30/clip_20261218-034308.jpg",
