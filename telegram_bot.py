@@ -61,11 +61,21 @@ def send_clip(video_path, cid, clip):
            f"ID: {cid}\n\nResponde a este video con otro texto si quieres cambiar el titulo.")
     kb = {"inline_keyboard": [[{"text": "✅ Publicar", "callback_data": f"pub:{cid}"},
                                {"text": "🗑 Descartar", "callback_data": f"des:{cid}"}]]}
+    w, h, d = 1080, 1920, 90
+    try:
+        pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
+                             "-of", "json", video_path], capture_output=True, text=True).stdout
+        j = json.loads(pr)
+        w, h = j["streams"][0]["width"], j["streams"][0]["height"]
+        d = int(float(j["format"]["duration"]))
+    except Exception:
+        pass
     for _ in range(3):
         try:
             with open(video_path, "rb") as f:
                 r = requests.post(f"{API}/sendVideo", timeout=120,
                                   data={"chat_id": chat, "caption": cap[:1000], "supports_streaming": "true",
+                                        "width": w, "height": h, "duration": d,
                                         "reply_markup": json.dumps(kb)},
                                   files={"video": (os.path.basename(video_path), f, "video/mp4")})
             if r.ok:

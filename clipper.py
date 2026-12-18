@@ -355,7 +355,8 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
             break
         git("reset", "-q", "--hard", "origin/main")
     try:
-        import telegram_bot
+        import importlib, telegram_bot
+        importlib.reload(telegram_bot)   # toma cambios del bot sin reiniciar la clipeadora
         if telegram_bot.enabled():
             import shutil
             tg_copy = f"tg_{cid}.mp4"
