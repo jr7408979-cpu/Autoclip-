@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-210448",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@9c8cd6b71d10076110b4aa4b36757c2d4948758c/clip_20261218-210448.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@9c8cd6b71d10076110b4aa4b36757c2d4948758c/clip_20261218-210448.jpg",
+  "at": "2026-12-18 21:05 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.0,
+  "ai_reason": "Los participantes disfrutan de un baño en el río.",
+  "ai_votes": {
+   "Gemini": 3,
+   "Groq": 3
+  },
+  "title": "Disfrutando en el agua #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-210147",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@8b30c0fb3fecbb09e4e43e084826b1cc691b9d57/clip_20261218-210147.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@8b30c0fb3fecbb09e4e43e084826b1cc691b9d57/clip_20261218-210147.jpg",
