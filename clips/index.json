@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-041725",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@15848d36b21b2a0a36de237483768652a8709104/clip_20261218-041725.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@15848d36b21b2a0a36de237483768652a8709104/clip_20261218-041725.jpg",
+  "at": "2026-12-18 04:17 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 7.0,
+  "ai_reason": "Pelea verbal tensa entre participantes exigiendo disculpas.",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 6
+  },
+  "title": "Discusión intensa en la cocina por orgullo navideño #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-041435",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6f5da36012af9ca254806108b5c447bc6250d293/clip_20261218-041435.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6f5da36012af9ca254806108b5c447bc6250d293/clip_20261218-041435.jpg",
