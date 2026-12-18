@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-035438",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@91158d55039f413e521de7baed3c3e1067e0c5e1/clip_20261218-035438.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@91158d55039f413e521de7baed3c3e1067e0c5e1/clip_20261218-035438.jpg",
+  "at": "2026-12-18 03:54 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 6.5,
+  "ai_reason": "Intercambio de insultos y tensión entre los participantes de la casa.",
+  "ai_votes": {
+   "Gemini": 6,
+   "Groq": 7
+  },
+  "title": "¡Pelea de gallos y vaclet en la casa! #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-035145",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4abfb716c1271749d35e1dc33172e75fd050eb07/clip_20261218-035145.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4abfb716c1271749d35e1dc33172e75fd050eb07/clip_20261218-035145.jpg",
