@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-081835",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@84375866a970d412f2416d51148201a36b498b33/clip_20261218-081835.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@84375866a970d412f2416d51148201a36b498b33/clip_20261218-081835.jpg",
+  "at": "2026-12-18 08:18 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.5,
+  "ai_reason": "Fuerte discusión con insultos y confrontación entre participantes del reality.",
+  "ai_votes": {
+   "Gemini": 9,
+   "Groq": 8
+  },
+  "title": "Discusión intensa y amenazas en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-081459",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@07b3facfe44e4a23d34f5d01a4d07ee2b125440e/clip_20261218-081459.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@07b3facfe44e4a23d34f5d01a4d07ee2b125440e/clip_20261218-081459.jpg",
