@@ -12,14 +12,14 @@ import collections, glob, math, os, re, subprocess, sys, threading, time
 
 LIVE_URL = os.environ.get("LIVE_URL", "https://www.youtube.com/@Alofokeradioshow/live")
 CLIP_SECONDS = max(60, min(180, int(os.environ.get("CLIP_SECONDS", "90"))))
-AFTER_SECONDS = int(os.environ.get("AFTER_SECONDS", "20"))      # espera tras el pico para que el momento termine
-COOLDOWN = int(os.environ.get("COOLDOWN_MIN", "2")) * 60
-MAX_GAP = int(os.environ.get("MAX_GAP_MIN", "8")) * 60      # si pasa este tiempo sin clip, corta el mejor momento igual
+AFTER_SECONDS = int(os.environ.get("AFTER_SECONDS", "10"))      # espera tras el pico para que el momento termine
+COOLDOWN = int(os.environ.get("COOLDOWN_SEC", "60"))
+MAX_GAP = int(os.environ.get("MAX_GAP_MIN", "4")) * 60      # si pasa este tiempo sin clip, corta el mejor momento igual
 MAX_CLIPS = int(os.environ.get("MAX_CLIPS", "120"))                # clips por sesion (se revisan antes de publicar)
 SPIKE_X = float(os.environ.get("SPIKE_X", "1.8"))
 MIN_MSGS = int(os.environ.get("MIN_MSGS", "15"))
 WINDOW = 15
-WARMUP = 180
+WARMUP = 60
 MAX_RUNTIME = int(os.environ.get("MAX_RUNTIME_MIN", "340")) * 60
 TITLE = os.environ.get("TITLE", "La Casa de Alofoke 3 \U0001F525 #lacasadealofoke #alofoke #clips")
 SEG = 10
@@ -83,18 +83,18 @@ def score(now, start, end):
     return sum(w for t, w in events if now - end <= t < now - start)
 
 
-def make_clip(path):
+def make_clip(path, listfile="list.txt"):
     segs = sorted(glob.glob(f"{BUF}/*.ts"), key=os.path.getmtime)[:-1]   # el ultimo se esta escribiendo
     segs = segs[-math.ceil(CLIP_SECONDS / SEG):]
     if len(segs) * SEG < 50:
         raise RuntimeError("Todavia no hay suficiente buffer")
-    with open("list.txt", "w") as f:
+    with open(listfile, "w") as f:
         f.writelines(f"file '{s}'\n" for s in segs)
     vf = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:5[bg];"
           "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,scale=720:1280,format=yuv420p[v]")
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt",
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", listfile,
                     "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-t", str(CLIP_SECONDS),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "700k", "-bufsize", "1400k", "-r", "30",
+                    "-c:v", "libx264", "-preset", "ultrafast", "-crf", "26", "-maxrate", "700k", "-bufsize", "1400k", "-r", "30",
                     "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", path], check=True, timeout=600)
 
 
@@ -122,14 +122,14 @@ def seg_loudness():
     return recent - hist[len(hist) // 2]   # dB por encima de lo normal
 
 
-def ai_judge(path):
+def ai_judge(path, mp3="a.mp3"):
     """Gemini escucha el clip y dice si vale la pena (1-10) y propone titulo."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
     import base64, json, requests
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-vn", "-ac", "1", "-b:a", "48k", "a.mp3"], check=True)
-    audio = base64.b64encode(open("a.mp3", "rb").read()).decode()
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-vn", "-ac", "1", "-b:a", "48k", mp3], check=True)
+    audio = base64.b64encode(open(mp3, "rb").read()).decode()
     prompt = ("Eres editor de clips virales de 'La Casa de Alofoke' (reality dominicano en vivo). Escucha este fragmento y "
               "responde SOLO JSON: {\"score\": 1-10 (que tan viral/gracioso/polemico es para TikTok), "
               "\"titulo\": \"titulo corto y llamativo en espanol dominicano, max 80 caracteres, sin hashtags\", "
@@ -214,6 +214,30 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
     return cid
 
 
+WORK_LOCK = threading.Lock()
+
+
+def process_clip(n, cur, base, why):
+    """Corta, revisa con IA y sube el clip en segundo plano (la deteccion sigue mientras tanto)."""
+    threading.current_thread().name = f"clip-{n}"
+    time.sleep(AFTER_SECONDS)
+    path = f"clip_{n}.mp4"
+    try:
+        make_clip(path, f"list_{n}.txt")
+        ai = ai_judge(path, f"a_{n}.mp3")
+        if ai and isinstance(ai.get("score"), (int, float)) and ai["score"] < 4:
+            log(f"IA lo descarto ({ai.get('score')}): {ai.get('motivo')}")
+        else:
+            with WORK_LOCK:
+                log("Clip guardado para revisar:", save_for_review(path, n, cur, base, ai, why))
+    except Exception as e:
+        log("Error con el clip:", e)
+    finally:
+        for f in (path, f"a_{n}.mp3", f"list_{n}.txt"):
+            if os.path.exists(f):
+                os.remove(f)
+
+
 def main():
     started = time.time()
     video_id, stream = resolve()
@@ -249,22 +273,11 @@ def main():
         if why:
             log(f"Momento detectado ({why}). Cortando...")
             last_clip = now
-            time.sleep(AFTER_SECONDS)
             clips += 1
-            path = f"clip_{clips}.mp4"
-            try:
-                make_clip(path)
-                ai = ai_judge(path)
-                if ai and isinstance(ai.get("score"), (int, float)) and ai["score"] < 4:
-                    log(f"IA lo descarto ({ai.get('score')}): {ai.get('motivo')}")
-                else:
-                    log("Clip guardado para revisar:", save_for_review(path, clips, cur, base, ai, why))
-            except Exception as e:
-                log("Error con el clip:", e)
-            finally:
-                for f in (path, "a.mp3"):
-                    if os.path.exists(f):
-                        os.remove(f)
+            threading.Thread(target=process_clip, args=(clips, cur, base, why), daemon=True).start()
+    for t in threading.enumerate():
+        if t.name.startswith("clip-"):
+            t.join(timeout=600)
     stop.set()
     proc.terminate()
     log(f"Fin. {clips} clip(s).")
