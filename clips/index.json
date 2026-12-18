@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-213623",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e03a77c26e38622cf633bde265f4502b6f0b5db9/clip_20261218-213623.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e03a77c26e38622cf633bde265f4502b6f0b5db9/clip_20261218-213623.jpg",
+  "at": "2026-12-18 21:37 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +12 dB",
+  "ai_score": 7.0,
+  "ai_reason": "Conversación animada y risas dentro del autobús.",
+  "ai_votes": {
+   "Gemini": 7
+  },
+  "title": "Chisme y relajo en bus de Alofoke #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-213502",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@50ca878f07ea66d10dea66c2e8bbc7519465d0a3/clip_20261218-213502.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@50ca878f07ea66d10dea66c2e8bbc7519465d0a3/clip_20261218-213502.jpg",
