@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-160952",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@23cb2901f78956efeea9ba5767e38adf2c28338f/clip_20261218-160952.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@23cb2901f78956efeea9ba5767e38adf2c28338f/clip_20261218-160952.jpg",
+  "at": "2026-12-18 16:10 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 1.0,
+  "ai_reason": "No hay interaccion relevante, solo vistas de la casa.",
+  "ai_votes": {
+   "Gemini": 1
+  },
+  "title": "Recorrido por la casa vacia #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-160659",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@dcdb54b37683712793650ce59db24c0ef084c445/clip_20261218-160659.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@dcdb54b37683712793650ce59db24c0ef084c445/clip_20261218-160659.jpg",
