@@ -154,11 +154,11 @@ def seg_loudness():
 
 def ai_judge(path, mp3="a.mp3"):
     """Gemini escucha el clip y dice si vale la pena (1-10) y propone titulo."""
+    import base64, json, requests
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-vn", "-ac", "1", "-b:a", "48k", mp3], check=True)
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         return None
-    import base64, json, requests
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-vn", "-ac", "1", "-b:a", "48k", mp3], check=True)
     audio = base64.b64encode(open(mp3, "rb").read()).decode()
     frames = []
     for i, t in enumerate((10, CLIP_SECONDS // 2, CLIP_SECONDS - 15)):
@@ -189,6 +189,89 @@ def ai_judge(path, mp3="a.mp3"):
         except Exception as e:
             log("Gemini error:", e)
     return None
+
+
+PROMPT_TXT = ("Eres editor de clips virales de 'La Casa de Alofoke' (reality dominicano en vivo 24/7). "
+              "Peleas, discusiones, chismes, confesiones, risas y momentos polemicos valen mas; silencio o relleno vale poco. "
+              "Con esta transcripcion del fragmento responde SOLO JSON: {\"score\": 1-10, \"titulo\": \"titulo corto llamativo en "
+              "espanol dominicano, max 80 caracteres, sin hashtags\", \"motivo\": \"max 12 palabras\"}\n\nTRANSCRIPCION:\n")
+_MODELS = {}
+
+
+def _json_from(txt):
+    import json
+    m = re.search(r"\{.*\}", txt or "", re.S)
+    return json.loads(m.group(0)) if m else None
+
+
+def groq_transcribe(mp3):
+    import requests
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        return ""
+    try:
+        r = requests.post("https://api.groq.com/openai/v1/audio/transcriptions", headers={"Authorization": f"Bearer {key}"},
+                          files={"file": ("a.mp3", open(mp3, "rb"), "audio/mpeg")},
+                          data={"model": "whisper-large-v3-turbo", "language": "es"}, timeout=90)
+        return r.json().get("text", "") if r.status_code == 200 else ""
+    except Exception as e:
+        log("Groq whisper error:", e)
+        return ""
+
+
+def _pick(url, key, prefer, free_only=False):
+    import requests
+    if url in _MODELS:
+        return _MODELS[url]
+    try:
+        ids = [m["id"] for m in requests.get(url, headers={"Authorization": f"Bearer {key}"}, timeout=30).json().get("data", [])]
+    except Exception:
+        ids = []
+    if free_only:
+        ids = [i for i in ids if i.endswith(":free")]
+    pick = next((i for p in prefer for i in ids if p in i), ids[0] if ids else None)
+    _MODELS[url] = pick
+    return pick
+
+
+def chat_judge(name, base, key, model, text):
+    import requests
+    try:
+        r = requests.post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"}, timeout=90,
+                          json={"model": model, "messages": [{"role": "user", "content": PROMPT_TXT + text[:6000]}], "temperature": 0.3})
+        if r.status_code == 200:
+            return _json_from(r.json()["choices"][0]["message"]["content"])
+        log(f"{name} {model}: {r.status_code}")
+    except Exception as e:
+        log(f"{name} error:", e)
+    return None
+
+
+def multi_judge(path, mp3):
+    """Gemini (audio + imagenes) + Groq y OpenRouter (con la transcripcion de Whisper). Promedia los votos."""
+    votes = []
+    g = ai_judge(path, mp3)
+    if g:
+        votes.append(("Gemini", g))
+    text = groq_transcribe(mp3) if os.path.exists(mp3) else ""
+    if text.strip():
+        gk = os.environ.get("GROQ_API_KEY")
+        if gk:
+            m = _pick("https://api.groq.com/openai/v1/models", gk, ["llama-3.3-70b", "gpt-oss-120b", "llama", "qwen"])
+            v = m and chat_judge("Groq", "https://api.groq.com/openai/v1", gk, m, text)
+            if v: votes.append(("Groq", v))
+        ok = os.environ.get("OPENROUTER_API_KEY")
+        if ok:
+            m = _pick("https://openrouter.ai/api/v1/models", ok, ["deepseek", "llama-3.3-70b", "qwen", "gemma", "mistral"], free_only=True)
+            v = m and chat_judge("OpenRouter", "https://openrouter.ai/api/v1", ok, m, text)
+            if v: votes.append(("OpenRouter", v))
+    scores = [float(v["score"]) for _, v in votes if isinstance(v.get("score"), (int, float))]
+    if not scores:
+        return None
+    best = votes[0][1]
+    return {"score": round(sum(scores) / len(scores), 1), "titulo": best.get("titulo"),
+            "motivo": best.get("motivo"), "votos": {n: v.get("score") for n, v in votes},
+            "texto": text[:300]}
 
 
 def git(*args):
@@ -242,6 +325,7 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
                        "at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "seconds": CLIP_SECONDS,
                        "chat": int(cur), "normal": round(base, 1), "status": "pendiente",
                        "why": why, "ai_score": (ai or {}).get("score"), "ai_reason": (ai or {}).get("motivo"),
+                       "ai_votes": (ai or {}).get("votos"),
                        "title": (((ai or {}).get("titulo") or "").strip() + " #lacasadealofoke #alofoke").strip() if ai else TITLE})
         os.makedirs("clips", exist_ok=True)
         json.dump(idx, open(idx_path, "w"), indent=1, ensure_ascii=False)
@@ -266,7 +350,7 @@ def process_clip(n, cur, base, why):
     path = f"clip_{n}.mp4"
     try:
         make_clip(path, f"list_{n}.txt")
-        ai = ai_judge(path, f"a_{n}.mp3")
+        ai = multi_judge(path, f"a_{n}.mp3")
         if ai and isinstance(ai.get("score"), (int, float)) and ai["score"] < 4:
             STATE["descartados_ia"] += 1
             log(f"IA lo descarto ({ai.get('score')}/10): {ai.get('motivo')}")
@@ -275,7 +359,7 @@ def process_clip(n, cur, base, why):
                 cid = save_for_review(path, n, cur, base, ai, why)
                 STATE["clips"] += 1
                 STATE["ultimo"] = cid
-                log(f"Clip nuevo listo en la pagina: {cid}" + (f" (IA {ai.get('score')}/10: {ai.get('titulo')})" if ai else ""))
+                log(f"Clip nuevo listo en la pagina: {cid}" + (f" (IA {ai.get('score')}/10 {ai.get('votos')}: {ai.get('titulo')})" if ai else ""))
     except Exception as e:
         log("Error con el clip:", e)
     finally:
