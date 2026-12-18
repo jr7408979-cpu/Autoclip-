@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-003459",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@733e3637356e2183971af3a4a6aa3b16c3693d07/clip_20261218-003459.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@733e3637356e2183971af3a4a6aa3b16c3693d07/clip_20261218-003459.jpg",
+  "at": "2026-12-18 00:35 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.5,
+  "ai_reason": "Conversación técnica sobre cámaras de estudio sin mucha relevancia.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 3
+  },
+  "title": "Hablando de cámaras y equipos en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-003141",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@201d86b48676945ac98cf37af4d2d3df58e42918/clip_20261218-003141.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@201d86b48676945ac98cf37af4d2d3df58e42918/clip_20261218-003141.jpg",
