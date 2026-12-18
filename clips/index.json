@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-212232",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d2e60fd9fb66611a0e0a26aed57522c3ac2ffedd/clip_20261218-212232.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d2e60fd9fb66611a0e0a26aed57522c3ac2ffedd/clip_20261218-212232.jpg",
+  "at": "2026-12-18 21:22 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +7 dB",
+  "ai_score": 3.0,
+  "ai_reason": "Llegada en autobús de los participantes al reality.",
+  "ai_votes": {
+   "Gemini": 3
+  },
+  "title": "Llegando a la casa de Alofoke #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-212132",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@77cb74b5ab059fc46520a05cff2743856905aa32/clip_20261218-212132.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@77cb74b5ab059fc46520a05cff2743856905aa32/clip_20261218-212132.jpg",
