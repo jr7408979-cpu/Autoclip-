@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-150402",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bc3b3a05d42a44b779d3b2c003e2e8c822b78378/clip_20261218-150402.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bc3b3a05d42a44b779d3b2c003e2e8c822b78378/clip_20261218-150402.jpg",
+  "at": "2026-12-18 15:04 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +9 dB",
+  "ai_score": 4.0,
+  "ai_reason": "Momento musical con baile y ambiente movido en el reality.",
+  "ai_votes": {
+   "Gemini": 4
+  },
+  "title": "La casa de Alofoke se pone caliente #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-150255",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@fcac1eca009a03ae9c6200b2241c718082f105ce/clip_20261218-150255.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@fcac1eca009a03ae9c6200b2241c718082f105ce/clip_20261218-150255.jpg",
