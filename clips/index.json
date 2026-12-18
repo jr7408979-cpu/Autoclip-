@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-114023",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c52027767f502c130db9b39917bf6d7192a96bfb/clip_20261218-114023.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c52027767f502c130db9b39917bf6d7192a96bfb/clip_20261218-114023.jpg",
+  "at": "2026-12-18 11:40 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 5.5,
+  "ai_reason": "Conversación aburrida y sin relevancia sobre bebidas en la casa.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 7
+  },
+  "title": "Hablando de los Buzz Ball en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-113729",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d3531fc9efeef6f24bc77c7e125c11d8dc20f746/clip_20261218-113729.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d3531fc9efeef6f24bc77c7e125c11d8dc20f746/clip_20261218-113729.jpg",
