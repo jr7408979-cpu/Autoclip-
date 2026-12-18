@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-233812",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@a7c40b5cb0d766f04beb8382ea254069e5406b68/clip_20261218-233812.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@a7c40b5cb0d766f04beb8382ea254069e5406b68/clip_20261218-233812.jpg",
+  "at": "2026-12-18 23:38 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.0,
+  "ai_reason": "Pelea y drama fuerte entre los participantes.",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 8
+  },
+  "title": "Discusión intensa en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-233515",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@2cd7dda5bd42437f8d4ed4be2dd675bc5b3cf982/clip_20261218-233515.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@2cd7dda5bd42437f8d4ed4be2dd675bc5b3cf982/clip_20261218-233515.jpg",
