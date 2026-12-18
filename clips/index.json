@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-022055",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bf88eca08c87b3233f2ea120e206f83a3f4948c9/clip_20261218-022055.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bf88eca08c87b3233f2ea120e206f83a3f4948c9/clip_20261218-022055.jpg",
+  "at": "2026-12-18 02:21 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.0,
+  "ai_reason": "Debate sobre posibles eliminados genera tensión en el grupo",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 8
+  },
+  "title": "¿A quién eliminarían de la casa? #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-021844",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@32f564f4da208b6c433e07d31017dbc8600a9ea2/clip_20261218-021844.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@32f564f4da208b6c433e07d31017dbc8600a9ea2/clip_20261218-021844.jpg",
