@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-005118",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@0f06ecb13c9f34245ac9a8993757b7dbbfd8bb51/clip_20261218-005118.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@0f06ecb13c9f34245ac9a8993757b7dbbfd8bb51/clip_20261218-005118.jpg",
+  "at": "2026-12-18 00:51 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 6.0,
+  "ai_reason": "Conversación casual entre los habitantes sobre ropa y marcas",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 8
+  },
+  "title": "Hablan de outfits y precios en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-004154",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@852da649e5cb3ed6fb7dc85ccad34d800ac0a4df/clip_20261218-004154.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@852da649e5cb3ed6fb7dc85ccad34d800ac0a4df/clip_20261218-004154.jpg",
