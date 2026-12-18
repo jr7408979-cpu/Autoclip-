@@ -14,7 +14,7 @@ LIVE_URL = os.environ.get("LIVE_URL", "https://www.youtube.com/@Alofokeradioshow
 CLIP_SECONDS = max(60, min(180, int(os.environ.get("CLIP_SECONDS", "90"))))
 AFTER_SECONDS = int(os.environ.get("AFTER_SECONDS", "10"))      # espera tras el pico para que el momento termine
 COOLDOWN = int(os.environ.get("COOLDOWN_SEC", "60"))
-MAX_GAP = int(os.environ.get("MAX_GAP_MIN", "4")) * 60      # si pasa este tiempo sin clip, corta el mejor momento igual
+MAX_GAP = int(os.environ.get("MAX_GAP_SEC", "170"))      # como minimo un clip cada ~3 minutos      # si pasa este tiempo sin clip, corta el mejor momento igual
 MAX_CLIPS = int(os.environ.get("MAX_CLIPS", "120"))                # clips por sesion (se revisan antes de publicar)
 SPIKE_X = float(os.environ.get("SPIKE_X", "1.8"))
 MIN_MSGS = int(os.environ.get("MIN_MSGS", "15"))
@@ -354,7 +354,7 @@ def process_clip(n, cur, base, why):
     try:
         make_clip(path, f"list_{n}.txt")
         ai = multi_judge(path, f"a_{n}.mp3")
-        if ai and isinstance(ai.get("score"), (int, float)) and ai["score"] < 4:
+        if ai and isinstance(ai.get("score"), (int, float)) and ai["score"] < float(os.environ.get("MIN_SCORE", "0")):
             STATE["descartados_ia"] += 1
             log(f"IA lo descarto ({ai.get('score')}/10): {ai.get('motivo')}")
         else:
@@ -404,7 +404,7 @@ def main():
             why = f"chat {cur} vs {base:.0f}"
         elif loud >= 6:
             why = f"audio +{loud:.0f} dB"
-        elif now - max(last_clip, started) > MAX_GAP and cur >= base:
+        elif now - max(last_clip, started - WARMUP) > MAX_GAP:
             why = "mejor momento reciente"
         if why:
             log(f"Momento detectado ({why}). Cortando y revisando con IA...")
