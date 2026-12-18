@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-050332",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4d3b522ebda96714b8f820d81d1b66aec66fc742/clip_20261218-050332.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4d3b522ebda96714b8f820d81d1b66aec66fc742/clip_20261218-050332.jpg",
+  "at": "2026-12-18 05:03 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.5,
+  "ai_reason": "Conversación casual entre participantes en el reality.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 3
+  },
+  "title": "Momento de chismes y peticiones en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-050032",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@48e40fdc9ec3befeb8e00d3de18f5e033d3ee623/clip_20261218-050032.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@48e40fdc9ec3befeb8e00d3de18f5e033d3ee623/clip_20261218-050032.jpg",
