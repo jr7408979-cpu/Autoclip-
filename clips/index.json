@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-074514",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@58cdce3fffb1f55593e22b1d2fbd292d5d37968e/clip_20261218-074514.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@58cdce3fffb1f55593e22b1d2fbd292d5d37968e/clip_20261218-074514.jpg",
+  "at": "2026-12-18 07:45 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 7.5,
+  "ai_reason": "momento polemico y gracioso con burlas y risas",
+  "ai_votes": {
+   "Gemini": 7,
+   "Groq": 8
+  },
+  "title": "La risa de kika mientras se burlan del novio #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-074221",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@85291d116a2f56d0447cabc844c697e66560e9b0/clip_20261218-074221.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@85291d116a2f56d0447cabc844c697e66560e9b0/clip_20261218-074221.jpg",
