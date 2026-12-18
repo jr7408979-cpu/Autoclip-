@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-213339",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f72f09b0033b5af0c949a0275cf54e9c8130fa3a/clip_20261218-213339.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f72f09b0033b5af0c949a0275cf54e9c8130fa3a/clip_20261218-213339.jpg",
+  "at": "2026-12-18 21:34 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +7 dB",
+  "ai_score": 7.0,
+  "ai_reason": "Momento divertido con los participantes cantando en el autobús",
+  "ai_votes": {
+   "Gemini": 7
+  },
+  "title": "Los bandidos en el tour de la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-213227",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c2fa9cc383066f187b6631e682239da4ce55a50a/clip_20261218-213227.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c2fa9cc383066f187b6631e682239da4ce55a50a/clip_20261218-213227.jpg",
