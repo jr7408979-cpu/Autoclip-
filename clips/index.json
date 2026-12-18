@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261218-191500",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@33d1f0837ba64411aab4bce7cecf003eb3ced382/clip_20261218-191500.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@33d1f0837ba64411aab4bce7cecf003eb3ced382/clip_20261218-191500.jpg",
+  "at": "2026-12-18 19:15 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Conversación tensa entre los participantes en un bus.",
+  "ai_votes": {
+   "Gemini": 4
+  },
+  "title": "Discusión en el autobús #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-191206",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@3fb9ba0d379d46b5b640bc2f053d817a6e28cd23/clip_20261218-191206.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@3fb9ba0d379d46b5b640bc2f053d817a6e28cd23/clip_20261218-191206.jpg",
