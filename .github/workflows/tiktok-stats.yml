@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q -U yt-dlp requests
-      - name: Metricas cada 5 minutos a Telegram
+      - name: Metricas cada 2 minutos a Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python tiktok_stats.py

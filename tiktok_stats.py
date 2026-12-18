@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 USER = os.environ.get("TT_USER", "flaco_.music")
-EVERY = int(os.environ.get("EVERY_SEC", "300"))
+EVERY = int(os.environ.get("EVERY_SEC", "120"))
 RUN_FOR = int(os.environ.get("RUN_FOR_SEC", str(5 * 3600 + 45 * 60)))
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 API = f"https://api.telegram.org/bot{TOKEN}"
@@ -77,7 +77,7 @@ def d(a, b, k):
 
 def texto(s, prev, start):
     now = datetime.now(RD).strftime("%-I:%M %p")
-    L = [f"📊 TikTok @{USER} en vivo", f"Actualizado {now} (cada 5 min)", ""]
+    L = [f"📊 TikTok @{USER} en vivo", f"Actualizado {now} (cada {EVERY // 60} min)", ""]
     if "vistas" in s:
         L.append(f"👁 Vistas: {s['vistas']:,}{d(s, prev, 'vistas')}")
     if "likes" in s:
@@ -100,7 +100,7 @@ def texto(s, prev, start):
         for x in lst[:3]:
             L.append(f"• {x['vistas']:,} 👁 {x['likes']} ❤️ {x['titulo'][:38]}")
     if not s:
-        L.append("TikTok no respondio esta vez, reintento en 5 min.")
+        L.append("TikTok no respondio esta vez, reintento en un momento.")
     return "\n".join(L)
 
 
