@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-003141",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@201d86b48676945ac98cf37af4d2d3df58e42918/clip_20261218-003141.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@201d86b48676945ac98cf37af4d2d3df58e42918/clip_20261218-003141.jpg",
+  "at": "2026-12-18 00:31 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.5,
+  "ai_reason": "Charla casual sentados en el mueble sin drama ni momentos de impacto.",
+  "ai_votes": {
+   "Gemini": 3,
+   "Groq": 6
+  },
+  "title": "Hablando claro de los trucos de streaming y alianzas #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-002755",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@20c1276e0ab2eeb112aa80639a8d1b082dcfae73/clip_20261218-002755.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@20c1276e0ab2eeb112aa80639a8d1b082dcfae73/clip_20261218-002755.jpg",
