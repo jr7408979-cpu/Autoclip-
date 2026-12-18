@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-020925",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f806e1f6d34d89ccf3637f0a1f22e782232598d7/clip_20261218-020925.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@f806e1f6d34d89ccf3637f0a1f22e782232598d7/clip_20261218-020925.jpg",
+  "at": "2026-12-18 02:09 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.0,
+  "ai_reason": "Discusion caliente sobre sacrificios y protagonismo entre participantes",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 8
+  },
+  "title": "Se armo el debate y las indirectas en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-020712",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@13a0b79955d60bff4cd11ca9e075ac556d9d8a2b/clip_20261218-020712.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@13a0b79955d60bff4cd11ca9e075ac556d9d8a2b/clip_20261218-020712.jpg",
