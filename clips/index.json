@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-015754",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bbbfbf849e4f310070c1c1970ff634859829dd5c/clip_20261218-015754.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@bbbfbf849e4f310070c1c1970ff634859829dd5c/clip_20261218-015754.jpg",
+  "at": "2026-12-18 01:57 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 3.5,
+  "ai_reason": "Conversación seria sobre encuestas y dinámicas de convivencia sin mucha polémica.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 3
+  },
+  "title": "Hablan de encuestas y división en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-015503",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@76b00e378e9bdc3e0bbb9e3d0f17e445815abc3b/clip_20261218-015503.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@76b00e378e9bdc3e0bbb9e3d0f17e445815abc3b/clip_20261218-015503.jpg",
