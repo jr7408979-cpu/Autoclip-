@@ -130,11 +130,21 @@ def ai_judge(path, mp3="a.mp3"):
     import base64, json, requests
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", path, "-vn", "-ac", "1", "-b:a", "48k", mp3], check=True)
     audio = base64.b64encode(open(mp3, "rb").read()).decode()
-    prompt = ("Eres editor de clips virales de 'La Casa de Alofoke' (reality dominicano en vivo). Escucha este fragmento y "
+    frames = []
+    for i, t in enumerate((10, CLIP_SECONDS // 2, CLIP_SECONDS - 15)):
+        fj = f"{mp3}_{i}.jpg"
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", str(t), "-i", path,
+                        "-frames:v", "1", "-vf", "scale=360:-2", fj])
+        if os.path.exists(fj):
+            frames.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(open(fj, "rb").read()).decode()}})
+            os.remove(fj)
+    prompt = ("Eres editor de clips virales de 'La Casa de Alofoke' (reality dominicano en vivo 24/7). Escucha el audio y mira las imagenes "
+              "de este fragmento (peleas, discusiones, chismes, confesiones, risas, bailes, momentos polemicos valen mas; "
+              "gente durmiendo, silencio o pantallas de espera valen poco) y "
               "responde SOLO JSON: {\"score\": 1-10 (que tan viral/gracioso/polemico es para TikTok), "
               "\"titulo\": \"titulo corto y llamativo en espanol dominicano, max 80 caracteres, sin hashtags\", "
               "\"motivo\": \"max 12 palabras\"}")
-    body = {"contents": [{"parts": [{"text": prompt}, {"inline_data": {"mime_type": "audio/mp3", "data": audio}}]}],
+    body = {"contents": [{"parts": [{"text": prompt}, {"inline_data": {"mime_type": "audio/mp3", "data": audio}}] + frames}],
             "generationConfig": {"response_mime_type": "application/json"}}
     for model in (os.environ.get("GEMINI_MODEL", "gemini-flash-latest"), "gemini-3.5-flash-lite"):
         try:
@@ -144,6 +154,8 @@ def ai_judge(path, mp3="a.mp3"):
                 txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 return json.loads(txt)
             log(f"Gemini {model}: {r.status_code}")
+            if r.status_code == 429:
+                time.sleep(20)
         except Exception as e:
             log("Gemini error:", e)
     return None
