@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-063632",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@91ec183adb232d3ef95615c3a0e0743c62019175/clip_20261218-063632.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@91ec183adb232d3ef95615c3a0e0743c62019175/clip_20261218-063632.jpg",
+  "at": "2026-12-18 06:36 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Menciones de apoyo de seguidores y saludos en la casa",
+  "ai_votes": {
+   "Gemini": 5,
+   "Groq": 3
+  },
+  "title": "Saludos y menciones en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-063335",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@8c12696268a20e63d5bd2ef8a2812edb8ec5d994/clip_20261218-063335.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@8c12696268a20e63d5bd2ef8a2812edb8ec5d994/clip_20261218-063335.jpg",
