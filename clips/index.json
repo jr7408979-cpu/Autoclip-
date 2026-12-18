@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261218-040017",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@505ef88613e72418147c8f46d3aa7cb5e2062028/clip_20261218-040017.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@505ef88613e72418147c8f46d3aa7cb5e2062028/clip_20261218-040017.jpg",
+  "at": "2026-12-18 04:00 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.5,
+  "ai_reason": "Participante grita descontrolado y renuncia al premio en plena discusión.",
+  "ai_votes": {
+   "Gemini": 9,
+   "Groq": 8
+  },
+  "title": "Se armó el desorden: ¡Renuncio al premio! #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261218-035727",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@482672d2624773770d8c472f7f22c6dcc56acd90/clip_20261218-035727.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@482672d2624773770d8c472f7f22c6dcc56acd90/clip_20261218-035727.jpg",
