@@ -130,9 +130,15 @@ def make_clip(path, listfile="list.txt"):
     if len(segs) * SEG < 50:
         raise RuntimeError("Todavia no hay suficiente buffer")
     src = "concat:" + "|".join(segs)   # union byte a byte: el audio y el video quedan en sincronia
+    logo = "assets/logo.png" if os.path.exists("assets/logo.png") else None
     vf = ("[0:v]split[a][b];[a]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=8:2,scale=1080:1920[bg];"
-          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuv420p[v]")
+          "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[m];")
+    if logo:   # logo coki_clip centrado en la franja de abajo
+        vf += "[1:v]format=rgba,colorchannelmixer=aa=0.92[lg];[m][lg]overlay=(W-w)/2:1590-h/2,format=yuv420p[v]"
+    else:
+        vf += "[m]format=yuv420p[v]"
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-fflags", "+genpts", "-i", src,
+                    *(["-i", logo] if logo else []),
                     "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-t", str(CLIP_SECONDS),
                     "-af", "aresample=async=1000", "-fps_mode", "cfr", "-r", "30",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-maxrate", "1500k", "-bufsize", "3000k",
