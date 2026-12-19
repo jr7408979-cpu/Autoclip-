@@ -75,6 +75,9 @@ def d(a, b, k):
     return f" ({'+' if x >= 0 else ''}{x:,})" if x else ""
 
 
+HIST = []  # listas de videos de los ultimos ~30 min
+
+
 def texto(s, prev, start):
     now = datetime.now(RD).strftime("%-I:%M %p")
     L = [f"📊 TikTok @{USER} en vivo", f"Actualizado {now} (cada {EVERY // 60} min)", ""]
@@ -96,6 +99,13 @@ def texto(s, prev, start):
         for x in sorted(lst, key=lambda x: -x["vistas"])[:5]:
             g = x["vistas"] - pv.get(x["id"], x["vistas"])
             L.append(f"• {x['vistas']:,} 👁 {x['likes']} ❤️{f' (+{g})' if g > 0 else ''} {x['titulo'][:38]}")
+        HIST.append({x["id"]: x["vistas"] for x in lst})
+        del HIST[:-max(2, 1800 // max(EVERY, 1))]
+        old = HIST[0]
+        crece = max(lst, key=lambda x: x["vistas"] - old.get(x["id"], x["vistas"]))
+        g = crece["vistas"] - old.get(crece["id"], crece["vistas"])
+        if g > 0:
+            L.append(f"\n🚀 El que mas crece (+{g:,} en ~30 min): {crece['titulo'][:45]}")
         L.append("\n🆕 Ultimos:")
         for x in lst[:3]:
             L.append(f"• {x['vistas']:,} 👁 {x['likes']} ❤️ {x['titulo'][:38]}")
