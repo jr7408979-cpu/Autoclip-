@@ -1,3 +1,4 @@
+import sys
 """Clipeadora en vivo: mira el chat del live y, cuando explota, corta los ultimos
 1-3 minutos, los pone verticales (sin subtitulos) y los guarda para que tu
 elijas en la pagina cuales se publican en TikTok.
@@ -74,6 +75,11 @@ def resolve():
             if intento == 5:
                 relanzar()
                 raise
+            if intento in (0, 3):   # siempre al dia: actualizo yt-dlp a la ultima version antes de reintentar
+                u = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "--pre", "yt-dlp[default]"],
+                                   capture_output=True, text=True, timeout=180)
+                v = subprocess.run(["yt-dlp", "--version"], capture_output=True, text=True).stdout.strip()
+                log(f"yt-dlp actualizado a {v}" if u.returncode == 0 else "No pude actualizar yt-dlp")
             time.sleep(40)
 
 
