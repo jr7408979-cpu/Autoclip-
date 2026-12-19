@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261219-024437",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e92a3bd94c175e033e8cb9b63d998cf54865dd02/clip_20261219-024437.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@e92a3bd94c175e033e8cb9b63d998cf54865dd02/clip_20261219-024437.jpg",
+  "at": "2026-12-19 02:44 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.0,
+  "ai_reason": "Discusión tensa sobre una pelea de boxeo y apuestas.",
+  "ai_votes": {
+   "Gemini": 8
+  },
+  "title": "Hablan de boxeo y se arman los pleitos en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-024141",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@3e65da8774cdc2c38d7c7b375a57b0635e217970/clip_20261219-024141.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@3e65da8774cdc2c38d7c7b375a57b0635e217970/clip_20261219-024141.jpg",
