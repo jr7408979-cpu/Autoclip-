@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261219-004236",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@80360fb77e53ad491c3bc3de27bed71b69d6bc76/clip_20261219-004236.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@80360fb77e53ad491c3bc3de27bed71b69d6bc76/clip_20261219-004236.jpg",
+  "at": "2026-12-19 00:42 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Anuncian concierto exclusivo de Lil Durk y reparto de tickets.",
+  "ai_votes": {
+   "Gemini": 5,
+   "Groq": 3
+  },
+  "title": "Anuncio de Lil Durk en vivo y chisme #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-003940",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@2835383cc0f838782d6201440e01408efbd24ab4/clip_20261219-003940.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@2835383cc0f838782d6201440e01408efbd24ab4/clip_20261219-003940.jpg",
