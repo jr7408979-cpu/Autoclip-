@@ -65,14 +65,27 @@ def status_loop():
 
 
 def resolve():
-    for intento in range(4):
+    for intento in range(6):
         try:
             return _resolve()
         except RuntimeError as e:
-            log(f"YouTube no abrio el live (intento {intento + 1}/4). Reintento en 45 s.")
-            if intento == 3:
+            log(f"YouTube no abrio el live (intento {intento + 1}/6). Reintento en 40 s.")
+            if intento == 5:
+                relanzar()
                 raise
-            time.sleep(45)
+            time.sleep(40)
+
+
+def relanzar():
+    # Pide una corrida nueva (otra maquina, otra IP) antes de salir, sin esperar al vigilante.
+    try:
+        r = subprocess.run(["gh", "workflow", "run", "clipper.yml", "--ref", "main"], capture_output=True, text=True, timeout=60)
+        log("Pedi una corrida nueva con otra IP." if r.returncode == 0 else f"No pude pedir corrida nueva: {r.stderr.strip()[-120:]}")
+    except Exception as e:
+        log("No pude pedir corrida nueva:", e)
+
+
+CLIENTS = ("web_embedded", "default", "tv", "web_safari", "mweb", "android_vr")
 
 
 def _resolve():
@@ -80,19 +93,21 @@ def _resolve():
     if os.environ.get("YT_COOKIES"):
         with open("cookies.txt", "w") as f:
             f.write(os.environ["YT_COOKIES"])
-        base += ["--cookies", "cookies.txt"]
-    elif os.path.exists("cookies.txt"):
-        base += ["--cookies", "cookies.txt"]
+    modos = []
+    if os.path.exists("cookies.txt"):
+        modos.append(("con cuenta", ["--cookies", "cookies.txt"]))
+    modos.append(("sin cuenta", []))
     err = ""
-    for client in ("web_embedded", "default", "tv", "web_safari", "mweb", "android_vr"):
-        out = subprocess.run(base + ["--extractor-args", f"youtube:player_client={client}", LIVE_URL],
-                             capture_output=True, text=True, timeout=120)
-        lines = [l for l in out.stdout.splitlines() if l.strip()]
-        if out.returncode == 0 and len(lines) >= 2:
-            log(f"Abierto con cliente {client}")
-            return lines[0], lines[-1]
-        err = out.stderr.strip()[-200:]
-        log(f"Cliente {client} bloqueado")
+    for nombre, extra in modos:
+        for client in CLIENTS:
+            out = subprocess.run(base + extra + ["--extractor-args", f"youtube:player_client={client}", LIVE_URL],
+                                 capture_output=True, text=True, timeout=120)
+            lines = [l for l in out.stdout.splitlines() if l.strip()]
+            if out.returncode == 0 and len(lines) >= 2:
+                log(f"Abierto con cliente {client} ({nombre})")
+                return lines[0], lines[-1]
+            err = out.stderr.strip()[-200:]
+            log(f"Cliente {client} bloqueado ({nombre})")
     raise RuntimeError(f"yt-dlp no pudo abrir el live: {err}")
 
 
@@ -448,7 +463,10 @@ def main():
                 log("El stream se cayo varias veces; paro.")
                 break
             log("Reconectando stream...")
-            video_id, stream = resolve()
+            try:
+                video_id, stream = resolve()
+            except RuntimeError:
+                break
             proc = buffer_proc(stream)
         now = time.time()
         while events and events[0][0] < now - 900:
