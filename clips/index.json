@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261219-030802",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@46f3fb7f79ee0f0d2da1fc28092c898a90b97201/clip_20261219-030802.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@46f3fb7f79ee0f0d2da1fc28092c898a90b97201/clip_20261219-030802.jpg",
+  "at": "2026-12-19 03:08 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +8 dB",
+  "ai_score": 4.5,
+  "ai_reason": "Momento emotivo de agradecimiento y apoyo entre los participantes.",
+  "ai_votes": {
+   "Gemini": 6,
+   "Groq": 3
+  },
+  "title": "¡Apoyo total en la casa! #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-030643",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@afa0549c4425bc4a0a4e1bac3e528b6154e56c7b/clip_20261219-030643.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@afa0549c4425bc4a0a4e1bac3e528b6154e56c7b/clip_20261219-030643.jpg",
