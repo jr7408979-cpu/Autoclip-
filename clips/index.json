@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261219-001754",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4f567787ac38331890a3d102ff2c6d6b24a5a19e/clip_20261219-001754.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@4f567787ac38331890a3d102ff2c6d6b24a5a19e/clip_20261219-001754.jpg",
+  "at": "2026-12-19 00:18 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 8.0,
+  "ai_reason": "Hablan de peleas y discuten sobre con quién saldrá Andrea.",
+  "ai_votes": {
+   "Gemini": 8
+  },
+  "title": "Discusión intensa y chismes sobre Andrea en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-001501",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1ae63e09d08932f3482def41deab8e981f673cc3/clip_20261219-001501.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1ae63e09d08932f3482def41deab8e981f673cc3/clip_20261219-001501.jpg",
