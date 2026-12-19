@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261219-014639",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c9b44efeecb4ac7d6c32bd23c99aa7339082c21f/clip_20261219-014639.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c9b44efeecb4ac7d6c32bd23c99aa7339082c21f/clip_20261219-014639.jpg",
+  "at": "2026-12-19 01:46 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.5,
+  "ai_reason": "Los concursantes se organizan y preparan para una decision tensa.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 5
+  },
+  "title": "Preparando el conteo y la tension en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-014342",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c16ef7f6481c86f501611d221c24f423f3d491d1/clip_20261219-014342.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@c16ef7f6481c86f501611d221c24f423f3d491d1/clip_20261219-014342.jpg",
