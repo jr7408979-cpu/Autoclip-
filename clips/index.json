@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261219-002638",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@395a8d389c44e9f0f070d83fd4ae5f1327da7b5d/clip_20261219-002638.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@395a8d389c44e9f0f070d83fd4ae5f1327da7b5d/clip_20261219-002638.jpg",
+  "at": "2026-12-19 00:26 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +6 dB",
+  "ai_score": 5.0,
+  "ai_reason": "Los participantes explican y enseñan pasos de baile y perreo.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 6
+  },
+  "title": "Clases de baile y perreo en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-002408",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@00488ec3799bc43cff5981b96f7c7a40a44779b2/clip_20261219-002408.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@00488ec3799bc43cff5981b96f7c7a40a44779b2/clip_20261219-002408.jpg",
