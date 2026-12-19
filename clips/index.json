@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261219-020148",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@ec43239d6ebfbc1ed69ab6d02444363f854c931d/clip_20261219-020148.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@ec43239d6ebfbc1ed69ab6d02444363f854c931d/clip_20261219-020148.jpg",
+  "at": "2026-12-19 02:02 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +7 dB",
+  "ai_score": 8.0,
+  "ai_reason": "Momento de euforia y celebración intensa con la tabla en el reality.",
+  "ai_votes": {
+   "Gemini": 8,
+   "Groq": 8
+  },
+  "title": "¡Que se joda la tabla y a celebrar! #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-020031",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@b29f693c7d7109b0b464567ea81ef70a5c0c8990/clip_20261219-020031.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@b29f693c7d7109b0b464567ea81ef70a5c0c8990/clip_20261219-020031.jpg",
