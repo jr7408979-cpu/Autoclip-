@@ -9,6 +9,11 @@ import requests
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 API = f"https://api.telegram.org/bot{TOKEN}"
 OWNER_FILE = "state/telegram_owner.txt"
+PAUSE_FILE = "state/pausa.txt"
+KB_FILE = "state/teclado_v1.txt"
+BTN_DESCANSO = "😴 Descansar"
+BTN_DESPERTAR = "⏰ Despertar"
+TECLADO = {"keyboard": [[{"text": BTN_DESCANSO}, {"text": BTN_DESPERTAR}]], "resize_keyboard": True, "is_persistent": True}
 _lock = threading.Lock()
 
 
@@ -36,6 +41,38 @@ def _save_owner(chat_id, work_lock):
             if _git("push", "-q").returncode == 0:
                 break
             _git("pull", "--rebase", "-q")
+
+
+def paused():
+    return os.path.exists(PAUSE_FILE)
+
+
+def _commit_state(path, msg, work_lock, write):
+    with work_lock:
+        _git("pull", "--rebase", "-q")
+        os.makedirs("state", exist_ok=True)
+        if write:
+            open(path, "w").write(time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()))
+        elif os.path.exists(path):
+            os.remove(path)
+        for _ in range(3):
+            _git("add", "-A", "state"); _git("commit", "-q", "-m", msg)
+            if _git("push", "-q").returncode == 0:
+                break
+            _git("pull", "--rebase", "-q")
+
+
+def set_pause(on, work_lock):
+    _commit_state(PAUSE_FILE, "Clipeadora en descanso (Telegram)" if on else "Clipeadora despierta (Telegram)", work_lock, on)
+
+
+def ensure_keyboard(work_lock):
+    """Manda los botones Descansar / Despertar una sola vez."""
+    if not TOKEN or not owner() or os.path.exists(KB_FILE):
+        return
+    estado = "en descanso 😴" if paused() else "despierta y clipeando ⏰"
+    if send(f"Botones nuevos abajo: Descansar para pausar los clips, Despertar para que vuelva. Ahora esta {estado}.", reply_markup=TECLADO):
+        _commit_state(KB_FILE, "Teclado de Telegram enviado", work_lock, True)
 
 
 def send(text, chat=None, **kw):
@@ -145,8 +182,19 @@ def handle(u, work_lock, log):
             return
         if chat != own:
             return
+        if text == BTN_DESCANSO or text.startswith("/descansar"):
+            set_pause(True, work_lock)
+            log("Telegram: descanso activado")
+            send("😴 Listo, la clipeadora esta descansando. No saca clips hasta que toques Despertar.", chat, reply_markup=TECLADO)
+            return
+        if text == BTN_DESPERTAR or text.startswith("/despertar"):
+            set_pause(False, work_lock)
+            log("Telegram: despertada")
+            send("⏰ Despierta. Ya esta mirando el live y vuelve a sacar clips.", chat, reply_markup=TECLADO)
+            return
         if text.startswith("/estado") or text.startswith("/start"):
-            send("La clipeadora esta prendida y mirando el live. Te mando cada clip apenas sale.", chat)
+            send("😴 La clipeadora esta descansando. Toca Despertar para que vuelva." if paused()
+                 else "La clipeadora esta prendida y mirando el live. Te mando cada clip apenas sale.", chat, reply_markup=TECLADO)
             return
         rep = m.get("reply_to_message") or {}
         mm = re.search(r"ID: (\d{8}-\d{6})", rep.get("caption") or "")

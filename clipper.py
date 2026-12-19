@@ -446,6 +446,7 @@ def main():
         if telegram_bot.enabled():
             threading.Thread(target=telegram_bot.loop, args=(stop, WORK_LOCK, log), daemon=True).start()
             log("Bot de Telegram escuchando.")
+            threading.Thread(target=telegram_bot.ensure_keyboard, args=(WORK_LOCK,), daemon=True).start()
     except Exception as e:
         log("Telegram no arranco:", e)
     STATE["estado"] = "conectando al live"
@@ -469,6 +470,15 @@ def main():
                 break
             proc = buffer_proc(stream)
         now = time.time()
+        if os.path.exists("state/pausa.txt"):
+            if STATE["estado"] != "descansando":
+                STATE["estado"] = "descansando"
+                log("En descanso (Telegram). No saco clips.")
+            last_clip = now
+            continue
+        elif STATE["estado"] == "descansando":
+            STATE["estado"] = "mirando el live"
+            log("Desperte (Telegram). Vuelvo a sacar clips.")
         while events and events[0][0] < now - 900:
             events.popleft()
         if now - started < WARMUP or now - last_clip < COOLDOWN:
