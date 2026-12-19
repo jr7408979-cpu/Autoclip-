@@ -84,6 +84,26 @@ def reconectar(log):
         log("Telegram: reconectar fallo:", r.stderr.strip()[-120:])
         send("❌ No pude pedir la maquina nueva: " + r.stderr.strip()[-150:])
         return
+    # Seguro: solo cierro esta corrida si la nueva de verdad quedo en cola (no "skipped")
+    import time, json as _json
+    ok = False
+    for _ in range(6):
+        time.sleep(5)
+        q = subprocess.run(["gh", "run", "list", "-w", "clipper.yml", "-L", "3", "--json", "databaseId,status,conclusion"],
+                           capture_output=True, text=True)
+        try:
+            runs = [x for x in _json.loads(q.stdout or "[]") if str(x["databaseId"]) != str(run)]
+        except Exception:
+            runs = []
+        if runs and runs[0]["status"] != "completed":
+            ok = True
+            break
+        if runs and runs[0].get("conclusion") == "skipped":
+            break
+    if not ok:
+        log("Telegram: la corrida nueva no arranco, sigo con esta")
+        send("⚠️ La maquina nueva no arranco. Sigo con esta para no apagarme.", reply_markup=TECLADO)
+        return
     log("Telegram: reconectar pedido, cierro esta corrida")
     send("🔄 Listo. Arranca en otra maquina en ~4 min y te sigo mandando clips.", reply_markup=TECLADO)
     if repo and run:
