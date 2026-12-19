@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261219-001501",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1ae63e09d08932f3482def41deab8e981f673cc3/clip_20261219-001501.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@1ae63e09d08932f3482def41deab8e981f673cc3/clip_20261219-001501.jpg",
+  "at": "2026-12-19 00:15 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Conversacion sobre dinamicas del grupo y participantes",
+  "ai_votes": {
+   "Gemini": 4
+  },
+  "title": "Hablando de estrategias y participantes en el reality #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-001210",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6657b4ed113b18ab1fe61a53828fafee60118526/clip_20261219-001210.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6657b4ed113b18ab1fe61a53828fafee60118526/clip_20261219-001210.jpg",
