@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261219-030134",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@0bedcec392ebb3ca037125411e50849ae5981c77/clip_20261219-030134.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@0bedcec392ebb3ca037125411e50849ae5981c77/clip_20261219-030134.jpg",
+  "at": "2026-12-19 03:01 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +6 dB",
+  "ai_score": 6.0,
+  "ai_reason": "Debate intenso entre participantes sobre votos y alianzas.",
+  "ai_votes": {
+   "Gemini": 6
+  },
+  "title": "Discusión sobre estrategia y apoyo en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-030024",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6e6561f318e35595bc843b14d26de782df629271/clip_20261219-030024.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@6e6561f318e35595bc843b14d26de782df629271/clip_20261219-030024.jpg",
