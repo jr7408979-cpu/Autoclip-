@@ -10,13 +10,11 @@ TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 API = f"https://api.telegram.org/bot{TOKEN}"
 OWNER_FILE = "state/telegram_owner.txt"
 PAUSE_FILE = "state/pausa.txt"
-KB_FILE = "state/teclado_v3.txt"
+KB_FILE = "state/teclado_v2.txt"
 BTN_DESCANSO = "😴 Descansar"
 BTN_DESPERTAR = "⏰ Despertar"
 BTN_RECONECTAR = "🔄 Reconectar"
-BTN_CLIP = "✂️ Clip ahora"
-BTN_ESTADO = "📊 Estado"
-TECLADO = {"keyboard": [[{"text": BTN_CLIP}, {"text": BTN_ESTADO}], [{"text": BTN_DESCANSO}, {"text": BTN_DESPERTAR}], [{"text": BTN_RECONECTAR}]], "resize_keyboard": True, "is_persistent": True}
+TECLADO = {"keyboard": [[{"text": BTN_DESCANSO}, {"text": BTN_DESPERTAR}], [{"text": BTN_RECONECTAR}]], "resize_keyboard": True, "is_persistent": True}
 _lock = threading.Lock()
 
 
@@ -74,7 +72,7 @@ def ensure_keyboard(work_lock):
     if not TOKEN or not owner() or os.path.exists(KB_FILE):
         return
     estado = "en descanso 😴" if paused() else "despierta y clipeando ⏰"
-    if send(f"Botones abajo: Clip ahora corta los ultimos 90 s, Estado te dice como va, Descansar pausa los clips, Despertar los vuelve a prender, Reconectar la arranca en otra maquina con otra IP (tarda ~4 min). Ahora esta {estado}.", reply_markup=TECLADO):
+    if send(f"Botones abajo: Descansar pausa los clips, Despertar los vuelve a prender, Reconectar la arranca en otra maquina con otra IP (tarda ~4 min). Ahora esta {estado}.", reply_markup=TECLADO):
         _commit_state(KB_FILE, "Teclado de Telegram enviado", work_lock, True)
 
 
@@ -90,23 +88,6 @@ def reconectar(log):
     send("🔄 Listo. Arranca en otra maquina en ~4 min y te sigo mandando clips.", reply_markup=TECLADO)
     if repo and run:
         subprocess.run(["gh", "run", "cancel", run, "-R", repo], capture_output=True, text=True)
-
-
-def estado_txt():
-    try:
-        st = json.load(open("statusrepo/status.json"))
-    except Exception:
-        st = {}
-    try:
-        idx = json.load(open("clips/index.json"))
-    except Exception:
-        idx = []
-    hoy = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 5 * 3600))
-    n_hoy = sum(1 for c in idx if c.get("at", "")[:10] >= hoy)
-    ult = idx[0]["at"] if idx else "-"
-    est = "😴 descansando" if paused() else st.get("estado", "?")
-    return (f"📊 Clipeadora: {est}\nClips en este turno: {st.get('clips', '?')}\nClips desde ayer: {n_hoy}\n"
-            f"Ultimo clip: {ult}\nPrendida desde: {st.get('inicio', '?')}")
 
 
 def send(text, chat=None, **kw):
@@ -225,17 +206,6 @@ def handle(u, work_lock, log):
             set_pause(False, work_lock)
             log("Telegram: despertada")
             send("⏰ Despierta. Ya esta mirando el live y vuelve a sacar clips.", chat, reply_markup=TECLADO)
-            return
-        if text == BTN_CLIP or text.startswith("/clip"):
-            if paused():
-                send("😴 Esta descansando. Toca Despertar primero.", chat, reply_markup=TECLADO)
-                return
-            open("clip_ahora.flag", "w").write("1")
-            log("Telegram: Clip ahora")
-            send("✂️ Cortando los ultimos 90 s. Te llega en un par de minutos.", chat, reply_markup=TECLADO)
-            return
-        if text == BTN_ESTADO or text.startswith("/estado"):
-            send(estado_txt(), chat, reply_markup=TECLADO)
             return
         if text == BTN_RECONECTAR or text.startswith("/reconectar"):
             kb = {"inline_keyboard": [[{"text": "Si, reconectar", "callback_data": "rec:si"},

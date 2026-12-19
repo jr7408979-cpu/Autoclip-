@@ -215,7 +215,6 @@ def ai_judge(path, mp3="a.mp3"):
     prompt = ("Eres editor de clips virales de 'La Casa de Alofoke' (reality dominicano en vivo 24/7). Escucha el audio y mira las imagenes "
               "de este fragmento (peleas, discusiones, chismes, confesiones, risas, bailes, momentos polemicos valen mas; "
               "gente durmiendo, silencio o pantallas de espera valen poco) y "
-              "Si se escucha o se ve a alguien de la casa (por ejemplo Hector, Masha, Supremo, Edward), pon su nombre en el titulo, porque la gente busca por nombre. "
               "responde SOLO JSON: {\"score\": 1-10 (que tan viral/gracioso/polemico es para TikTok), "
               "\"titulo\": \"titulo corto y llamativo en espanol dominicano, max 80 caracteres, sin hashtags\", "
               "\"motivo\": \"max 12 palabras\"}")
@@ -237,7 +236,6 @@ def ai_judge(path, mp3="a.mp3"):
 
 PROMPT_TXT = ("Eres editor de clips virales de 'La Casa de Alofoke' (reality dominicano en vivo 24/7). "
               "Peleas, discusiones, chismes, confesiones, risas y momentos polemicos valen mas; silencio o relleno vale poco. "
-              "Si se escucha o se ve a alguien de la casa (por ejemplo Hector, Masha, Supremo, Edward), pon su nombre en el titulo, porque la gente busca por nombre. "
               "Con esta transcripcion del fragmento responde SOLO JSON: {\"score\": 1-10, \"titulo\": \"titulo corto llamativo en "
               "espanol dominicano, max 80 caracteres, sin hashtags\", \"motivo\": \"max 12 palabras\"}\n\nTRANSCRIPCION:\n")
 _MODELS = {}
@@ -484,18 +482,13 @@ def main():
             log("Desperte (Telegram). Vuelvo a sacar clips.")
         while events and events[0][0] < now - 900:
             events.popleft()
-        ahora = os.path.exists("clip_ahora.flag")
-        if ahora:
-            os.remove("clip_ahora.flag")
-        if not ahora and (now - started < WARMUP or now - last_clip < COOLDOWN):
+        if now - started < WARMUP or now - last_clip < COOLDOWN:
             continue
         cur = score(now, 0, WINDOW)
         base = score(now, WINDOW, 600) / ((600 - WINDOW) / WINDOW)
         loud = seg_loudness()
         why = ""
-        if ahora:
-            why = "pedido por ti (Clip ahora)"
-        elif cur >= MIN_MSGS and cur >= SPIKE_X * max(base, 1):
+        if cur >= MIN_MSGS and cur >= SPIKE_X * max(base, 1):
             why = f"chat {cur} vs {base:.0f}"
         elif loud >= 6:
             why = f"audio +{loud:.0f} dB"
