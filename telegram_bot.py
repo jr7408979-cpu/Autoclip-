@@ -10,10 +10,11 @@ TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 API = f"https://api.telegram.org/bot{TOKEN}"
 OWNER_FILE = "state/telegram_owner.txt"
 PAUSE_FILE = "state/pausa.txt"
-KB_FILE = "state/teclado_v1.txt"
+KB_FILE = "state/teclado_v2.txt"
 BTN_DESCANSO = "😴 Descansar"
 BTN_DESPERTAR = "⏰ Despertar"
-TECLADO = {"keyboard": [[{"text": BTN_DESCANSO}, {"text": BTN_DESPERTAR}]], "resize_keyboard": True, "is_persistent": True}
+BTN_RECONECTAR = "🔄 Reconectar"
+TECLADO = {"keyboard": [[{"text": BTN_DESCANSO}, {"text": BTN_DESPERTAR}], [{"text": BTN_RECONECTAR}]], "resize_keyboard": True, "is_persistent": True}
 _lock = threading.Lock()
 
 
@@ -71,8 +72,22 @@ def ensure_keyboard(work_lock):
     if not TOKEN or not owner() or os.path.exists(KB_FILE):
         return
     estado = "en descanso 😴" if paused() else "despierta y clipeando ⏰"
-    if send(f"Botones nuevos abajo: Descansar para pausar los clips, Despertar para que vuelva. Ahora esta {estado}.", reply_markup=TECLADO):
+    if send(f"Botones abajo: Descansar pausa los clips, Despertar los vuelve a prender, Reconectar la arranca en otra maquina con otra IP (tarda ~4 min). Ahora esta {estado}.", reply_markup=TECLADO):
         _commit_state(KB_FILE, "Teclado de Telegram enviado", work_lock, True)
+
+
+def reconectar(log):
+    """Pide una corrida nueva (otra maquina/IP) y cancela esta para que arranque ya."""
+    repo, run = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_RUN_ID")
+    r = subprocess.run(["gh", "workflow", "run", "clipper.yml", "--ref", "main"], capture_output=True, text=True)
+    if r.returncode != 0:
+        log("Telegram: reconectar fallo:", r.stderr.strip()[-120:])
+        send("❌ No pude pedir la maquina nueva: " + r.stderr.strip()[-150:])
+        return
+    log("Telegram: reconectar pedido, cierro esta corrida")
+    send("🔄 Listo. Arranca en otra maquina en ~4 min y te sigo mandando clips.", reply_markup=TECLADO)
+    if repo and run:
+        subprocess.run(["gh", "run", "cancel", run, "-R", repo], capture_output=True, text=True)
 
 
 def send(text, chat=None, **kw):
@@ -192,6 +207,11 @@ def handle(u, work_lock, log):
             log("Telegram: despertada")
             send("⏰ Despierta. Ya esta mirando el live y vuelve a sacar clips.", chat, reply_markup=TECLADO)
             return
+        if text == BTN_RECONECTAR or text.startswith("/reconectar"):
+            kb = {"inline_keyboard": [[{"text": "Si, reconectar", "callback_data": "rec:si"},
+                                       {"text": "No", "callback_data": "rec:no"}]]}
+            send("🔄 La arranco en otra maquina con otra IP. Se pierden ~4 min de live. ¿Seguro?", chat, reply_markup=kb)
+            return
         if text.startswith("/estado") or text.startswith("/start"):
             send("😴 La clipeadora esta descansando. Toca Despertar para que vuelva." if paused()
                  else "La clipeadora esta prendida y mirando el live. Te mando cada clip apenas sale.", chat, reply_markup=TECLADO)
@@ -214,6 +234,13 @@ def handle(u, work_lock, log):
         if ":" not in data:
             return
         act, cid = data.split(":", 1)
+        if act == "rec":
+            if cid != "si":
+                _clear_buttons(msg, "Cancelado, sigue igual")
+                return
+            _clear_buttons(msg, "⏳ Reconectando...")
+            reconectar(log)
+            return
         action = {"pub": "publicar", "des": "descartar"}.get(act)
         if not action:
             return
