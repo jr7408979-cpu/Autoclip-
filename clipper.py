@@ -70,7 +70,7 @@ def resolve():
         try:
             return _resolve()
         except RuntimeError as e:
-            log(f"YouTube no abrio el live (intento {intento + 1}/6). Reintento en 40 s.")
+            log(f"YouTube no abrio el live (intento {intento + 1}/6): {str(e)[-160:]}")
             if intento == 5:
                 relanzar()
                 raise
