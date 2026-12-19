@@ -101,11 +101,19 @@ def estado_txt():
         idx = json.load(open("clips/index.json"))
     except Exception:
         idx = []
-    hoy = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 5 * 3600))
-    n_hoy = sum(1 for c in idx if c.get("at", "")[:10] >= hoy)
-    ult = idx[0]["at"] if idx else "-"
+    from datetime import datetime, timezone, timedelta
+    from zoneinfo import ZoneInfo
+    def _t(a):
+        try:
+            return datetime.strptime(a, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+        except Exception:
+            return None
+    lim = datetime.now(timezone.utc) - timedelta(hours=24)
+    n_hoy = sum(1 for c in idx if (_t(c.get("at", "")) or lim) > lim)
+    u = _t(idx[0]["at"]) if idx else None
+    ult = u.astimezone(ZoneInfo("America/New_York")).strftime("%-I:%M %p") if u else "-"
     est = "😴 descansando" if paused() else st.get("estado", "?")
-    return (f"📊 Clipeadora: {est}\nClips en este turno: {st.get('clips', '?')}\nClips desde ayer: {n_hoy}\n"
+    return (f"📊 Clipeadora: {est}\nClips en este turno: {st.get('clips', '?')}\nClips en 24 h: {n_hoy}\n"
             f"Ultimo clip: {ult}\nPrendida desde: {st.get('inicio', '?')}")
 
 
