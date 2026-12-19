@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261219-010719",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@8d86068e9b847d6d810732a2655f7127d04346d7/clip_20261219-010719.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@8d86068e9b847d6d810732a2655f7127d04346d7/clip_20261219-010719.jpg",
+  "at": "2026-12-19 01:07 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 4.0,
+  "ai_reason": "Conversación sobre YouTube y canales eliminados.",
+  "ai_votes": {
+   "Gemini": 4
+  },
+  "title": "Hablando de clipper y canales borrados #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-010430",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@a6d3ec378816f98402fc81ababeb7fa3931b5a9c/clip_20261219-010430.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@a6d3ec378816f98402fc81ababeb7fa3931b5a9c/clip_20261219-010430.jpg",
