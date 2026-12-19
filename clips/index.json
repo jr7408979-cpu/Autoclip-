@@ -1,5 +1,22 @@
 [
  {
+  "id": "20261219-030643",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@afa0549c4425bc4a0a4e1bac3e528b6154e56c7b/clip_20261219-030643.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@afa0549c4425bc4a0a4e1bac3e528b6154e56c7b/clip_20261219-030643.jpg",
+  "at": "2026-12-19 03:07 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "audio +8 dB",
+  "ai_score": 6.0,
+  "ai_reason": "Exhortación enérgica pidiendo apoyo y superación de metas en la casa.",
+  "ai_votes": {
+   "Gemini": 6
+  },
+  "title": "¡Apúrense y actívense que hay que superar la meta en la casa! #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-030536",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d3c98f18a408db85db957477202c4807c68a09ce/clip_20261219-030536.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d3c98f18a408db85db957477202c4807c68a09ce/clip_20261219-030536.jpg",
