@@ -1,4 +1,3 @@
-import sys
 """Clipeadora en vivo: mira el chat del live y, cuando explota, corta los ultimos
 1-3 minutos, los pone verticales (sin subtitulos) y los guarda para que tu
 elijas en la pagina cuales se publican en TikTok.
