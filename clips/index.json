@@ -1,5 +1,23 @@
 [
  {
+  "id": "20261219-025309",
+  "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@2d4f2c52177f2afc8a6088680394db1684b46d2a/clip_20261219-025309.mp4",
+  "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@2d4f2c52177f2afc8a6088680394db1684b46d2a/clip_20261219-025309.jpg",
+  "at": "2026-12-19 02:53 UTC",
+  "seconds": 90,
+  "chat": 0,
+  "normal": 0.0,
+  "status": "pendiente",
+  "why": "mejor momento reciente",
+  "ai_score": 5.0,
+  "ai_reason": "Conversación casual entre participantes con risas y comentarios cotidianos.",
+  "ai_votes": {
+   "Gemini": 4,
+   "Groq": 6
+  },
+  "title": "Chisme y risas en la casa #lacasadealofoke #alofoke"
+ },
+ {
   "id": "20261219-025006",
   "video": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d3b6aa08430ee5bee2292e5715129225193f3c33/clip_20261219-025006.mp4",
   "thumb": "https://cdn.jsdelivr.net/gh/jr7408979-cpu/Autoclip-@d3b6aa08430ee5bee2292e5715129225193f3c33/clip_20261219-025006.jpg",
