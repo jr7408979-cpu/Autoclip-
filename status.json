@@ -1,0 +1,15 @@
+{
+ "estado": "descansando",
+ "clips": 0,
+ "descartados_ia": 0,
+ "ultimo": "",
+ "inicio": "2026-12-19 12:50 UTC",
+ "actualizado": "2026-12-19 13:18:20 UTC",
+ "log": [
+  "2026-12-19 12:50:55 UTC En descanso (Telegram). No saco clips.",
+  "2026-12-19 12:50:53 UTC Chat se corto (sigo con audio): This video isn't available for your account.",
+  "2026-12-19 12:50:52 UTC Live encontrado: Dxi1CRQMQZo. Clips de 90s.",
+  "2026-12-19 12:50:52 UTC Abierto con cliente web_embedded (con cuenta)",
+  "2026-12-19 12:50:48 UTC Bot de Telegram escuchando."
+ ]
+}
