@@ -21,7 +21,8 @@ MIN_MSGS = int(os.environ.get("MIN_MSGS", "15"))
 WINDOW = 15
 WARMUP = 60
 MAX_RUNTIME = int(os.environ.get("MAX_RUNTIME_MIN", "340")) * 60
-TITLE = os.environ.get("TITLE", "La Casa de Alofoke 3 \U0001F525 #lacasadealofoke #alofoke #clips")
+HASHTAGS = "#lacasadealofoke3 #alofoke #clip #viral"
+TITLE = os.environ.get("TITLE", "La Casa de Alofoke 3 \U0001F525 " + HASHTAGS)
 SEG = 10
 BUF = "buffer"
 HYPE = re.compile(r"(ja){2,}|(js){2,}|jaj|xd|\U0001F602|\U0001F923|\U0001F480|\U0001F525|\U0001F631|wao|diablo|klk|lol", re.I)
@@ -380,7 +381,7 @@ def save_for_review(path, n, cur, base, ai=None, why=""):
                        "chat": int(cur), "normal": round(base, 1), "status": "pendiente",
                        "why": why, "ai_score": (ai or {}).get("score"), "ai_reason": (ai or {}).get("motivo"),
                        "ai_votes": (ai or {}).get("votos"),
-                       "title": (((ai or {}).get("titulo") or "").strip() + " #lacasadealofoke #alofoke").strip() if ai else TITLE})
+                       "title": (((ai or {}).get("titulo") or "").strip() + " " + HASHTAGS).strip() if ai else TITLE})
         os.makedirs("clips", exist_ok=True)
         json.dump(idx, open(idx_path, "w"), indent=1, ensure_ascii=False)
         git("add", idx_path)

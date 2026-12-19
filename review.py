@@ -20,6 +20,9 @@ if action == "publicar":
     import autoclips
     body = (os.environ.get("ISSUE_BODY") or "").strip()
     title = body if body and not body.lower().startswith("(opcional") else clip.get("title", "")
+    for tag in ("#lacasadealofoke3", "#alofoke", "#clip", "#viral"):
+        if tag.lower() not in title.lower().split():
+            title = (title + " " + tag).strip()
     data = requests.get(clip["video"], timeout=300).content
     pid, status = autoclips.publish(autoclips.access_token(), data, title)
     clip.update(status="publicado", publish_id=pid, tiktok_status=status,
